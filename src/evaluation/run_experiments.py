@@ -120,7 +120,7 @@ def run_all() -> Dict:
     results["models"]["Ridge ML"]["latency_ms_64win"] = rml_lat
 
     # --- Shared training helper for neural variants ---
-    def run_variant(name: str, cfg_overrides: Dict, epochs: int = 24, verbose: bool = False):
+    def run_variant(name: str, cfg_overrides: Dict, epochs: int = 24, verbose: bool = False, seed_override: int | None = None):
         mc = AHGTNConfig(
             num_nodes=len(ds.camera_meta),
             num_features=len(FEATURE_NAMES),
@@ -128,7 +128,7 @@ def run_all() -> Dict:
             num_horizons=len(horizons_min),
             hidden_dim=cfg["training"]["hidden_dim"],
             adaptive_dim=cfg["training"]["adaptive_embed_dim"],
-            seed=cfg["seed"],
+            seed=cfg["seed"] if seed_override is None else seed_override,
             **cfg_overrides,
         )
         m = AHGTNNumPy(mc)
@@ -154,7 +154,7 @@ def run_all() -> Dict:
 
     # --- Baseline 3: TCN-GRU (No Graph) ---
     print("[3/6] Training Baseline 3: TCN-GRU (Temporal-Only, No Graph)...", flush=True)
-    _, rep_tg, _, _ = run_variant(
+    tg_model, rep_tg, tg_pred_f, tg_pred_p = run_variant(
         "TCN-GRU (No Graph)",
         {"use_physical_graph": False, "use_adaptive_graph": False, "use_gated_fusion": False},
         epochs=14,
@@ -163,7 +163,7 @@ def run_all() -> Dict:
 
     # --- Baseline 4: Fixed-Graph ST-GNN ---
     print("[3/6] Training Baseline 4: Fixed-Graph ST-GNN (Physical Graph Only)...", flush=True)
-    _, rep_fg, _, _ = run_variant(
+    fg_model, rep_fg, fg_pred_f, fg_pred_p = run_variant(
         "Fixed-Graph ST-GNN",
         {"use_physical_graph": True, "use_adaptive_graph": False},
         epochs=14,
@@ -245,6 +245,92 @@ def run_all() -> Dict:
             horizons_min,
         )["overall"],
     }
+
+    # --- Multi-Seed Variance Check (AHGTN: seeds 42, 101, 202) ---
+    print("[5/6] Running 3-seed stability check for AHGTN...", flush=True)
+    seed_rows = [
+        {
+            "seed": cfg["seed"],
+            "mae": rep_ahgtn["overall"]["regression"]["mae"],
+            "rmse": rep_ahgtn["overall"]["regression"]["rmse"],
+            "r2": rep_ahgtn["overall"]["regression"]["r2"],
+            "macro_f1": rep_ahgtn["overall"]["classification"]["macro_f1"],
+            "macro_pr_auc": rep_ahgtn["overall"]["classification"]["macro_pr_auc"],
+        }
+    ]
+    for s_val in (101, 202):
+        _, rep_s, _, _ = run_variant(f"AHGTN-seed{s_val}", {}, epochs=14, seed_override=s_val)
+        seed_rows.append(
+            {
+                "seed": s_val,
+                "mae": rep_s["overall"]["regression"]["mae"],
+                "rmse": rep_s["overall"]["regression"]["rmse"],
+                "r2": rep_s["overall"]["regression"]["r2"],
+                "macro_f1": rep_s["overall"]["classification"]["macro_f1"],
+                "macro_pr_auc": rep_s["overall"]["classification"]["macro_pr_auc"],
+            }
+        )
+    results["multi_seed"] = {
+        "seeds": seed_rows,
+        "mae_mean": round(float(np.mean([r["mae"] for r in seed_rows])), 3),
+        "mae_std": round(float(np.std([r["mae"] for r in seed_rows])), 3),
+        "rmse_mean": round(float(np.mean([r["rmse"] for r in seed_rows])), 3),
+        "rmse_std": round(float(np.std([r["rmse"] for r in seed_rows])), 3),
+        "r2_mean": round(float(np.mean([r["r2"] for r in seed_rows])), 4),
+        "r2_std": round(float(np.std([r["r2"] for r in seed_rows])), 4),
+        "f1_mean": round(float(np.mean([r["macro_f1"] for r in seed_rows])), 4),
+        "f1_std": round(float(np.std([r["macro_f1"] for r in seed_rows])), 4),
+        "pr_auc_mean": round(float(np.mean([r["macro_pr_auc"] for r in seed_rows])), 4),
+        "pr_auc_std": round(float(np.std([r["macro_pr_auc"] for r in seed_rows])), 4),
+    }
+
+    # --- Rare-Case / Disruptive Regime Evaluation (Incidents or Heavy Rain) ---
+    # Directly tests extreme-condition reliability (Criteria 2: rare case finding).
+    print("[5/6] Evaluating rare-case disruptive regime (incidents / monsoon rain)...", flush=True)
+    rain_last = x_te_raw[:, -1, :, 12]  # (B, N)
+    inc_last = x_te_raw[:, -1, :, 13]   # (B, N)
+    disrupt_mask = (rain_last > 0.20) | (inc_last > 0.20)
+    # Expand across horizon dimension
+    dm_hz = np.repeat(disrupt_mask[:, None, :], len(horizons_min), axis=1)
+    n_disrupt = int(dm_hz.sum())
+    rare_cases = {"num_disrupted_points": n_disrupt, "pct_of_test": round(100.0 * n_disrupt / dm_hz.size, 2), "models": {}}
+    if n_disrupt > 0:
+        for mlabel, pf, pp in [
+            ("Historical Average", ha_f, ha_p),
+            ("Ridge ML", rml_f, rml_p),
+            ("TCN-GRU (No Graph)", tg_pred_f, tg_pred_p),
+            ("Fixed-Graph ST-GNN", fg_pred_f, fg_pred_p),
+            ("AHGTN (Proposed)", ahgtn_pred_f, ahgtn_pred_p),
+        ]:
+            from src.evaluation.metrics import regression_metrics, classification_metrics
+
+            rare_cases["models"][mlabel] = {
+                "regression": regression_metrics(y_te_f[dm_hz], pf[dm_hz]),
+                "classification": classification_metrics(y_te_c[dm_hz], pp[dm_hz]),
+            }
+    results["rare_case_stress_test"] = rare_cases
+
+    # --- Missing CCTV Frame / Sensor Dropout Robustness ---
+    print("[5/6] Running missing-frame dropout robustness test (0%, 10%, 20%, 30%)...", flush=True)
+    drop_rates = [0.0, 0.10, 0.20, 0.30]
+    rng_d = np.random.default_rng(777)
+    dropout_res = {"rates_pct": [int(r * 100) for r in drop_rates], "models": {k: [] for k in ("Ridge ML", "TCN-GRU", "Fixed-Graph GNN", "AHGTN")}}
+    for rate in drop_rates:
+        if rate == 0.0:
+            xd = x_te
+        else:
+            xd = x_te.copy()
+            mask = rng_d.random(size=xd[:, :, :, 0:9].shape) < rate
+            xd[:, :, :, 0:9][mask] = 0.0  # simulate dropped/corrupted camera bins
+        rf_n, _ = rml.predict(xd)
+        tf_n, _ = tg_model.predict(xd, ds.physical_adj)
+        ff_n, _ = fg_model.predict(xd, ds.physical_adj)
+        af_n, _ = ahgtn_model.predict(xd, ds.physical_adj)
+        for key, fn in [("Ridge ML", rf_n), ("TCN-GRU", tf_n), ("Fixed-Graph GNN", ff_n), ("AHGTN", af_n)]:
+            pred_v = fn * flow_std + flow_mean
+            mae_v = round(float(np.mean(np.abs(pred_v - y_te_f))), 2)
+            dropout_res["models"][key].append(mae_v)
+    results["dropout_robustness"] = dropout_res
 
     # --- Explainability & Faithfulness ---
     print("[6/6] Computing permutation feature importance & faithfulness curve...")
