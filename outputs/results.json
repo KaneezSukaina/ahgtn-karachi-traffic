@@ -1,0 +1,3147 @@
+{
+  "meta": {
+    "corridor": "University Road Pilot Corridor, Karachi, Sindh, Pakistan",
+    "data_source": "Physics-inspired synthetic University Road benchmark (pending formal CCTV authorization)",
+    "num_days": 21,
+    "time_bin_minutes": 5,
+    "window_steps": 12,
+    "horizons_minutes": [
+      5,
+      10,
+      15
+    ],
+    "train_windows": 4223,
+    "val_windows": 905,
+    "test_windows": 900,
+    "feature_names": [
+      "motorcycle_count",
+      "car_count",
+      "bus_minibus_count",
+      "truck_count",
+      "rickshaw_count",
+      "total_flow",
+      "pcu_flow",
+      "occupancy",
+      "queue_proxy",
+      "sin_tod",
+      "cos_tod",
+      "is_weekend",
+      "rain_intensity",
+      "incident_flag"
+    ],
+    "cameras": [
+      {
+        "id": "CAM-01",
+        "name": "Jail Chowrangi",
+        "lat": 24.8825,
+        "lon": 67.0672,
+        "x": 90,
+        "y": 245,
+        "lanes": 4,
+        "capacity_vpm": 52,
+        "signal_cycle_sec": 110,
+        "description": "Western gateway interchange connecting Shahrah-e-Quaideen and University Road."
+      },
+      {
+        "id": "CAM-02",
+        "name": "Hassan Square",
+        "lat": 24.8992,
+        "lon": 67.0778,
+        "x": 235,
+        "y": 195,
+        "lanes": 4,
+        "capacity_vpm": 50,
+        "signal_cycle_sec": 120,
+        "description": "Major arterial flyover approach with heavy bus and rickshaw merging."
+      },
+      {
+        "id": "CAM-03",
+        "name": "Bait-ul-Mukarram",
+        "lat": 24.9094,
+        "lon": 67.0865,
+        "x": 385,
+        "y": 165,
+        "lanes": 4,
+        "capacity_vpm": 48,
+        "signal_cycle_sec": 100,
+        "description": "Commercial and transit bottleneck near Gulshan-e-Iqbal pedestrian crossings."
+      },
+      {
+        "id": "CAM-04",
+        "name": "NIPA Chowrangi",
+        "lat": 24.9181,
+        "lon": 67.0975,
+        "x": 540,
+        "y": 145,
+        "lanes": 4,
+        "capacity_vpm": 46,
+        "signal_cycle_sec": 130,
+        "description": "High-friction four-way roundabout/junction prone to upstream spillback."
+      },
+      {
+        "id": "CAM-05",
+        "name": "Safari Park",
+        "lat": 24.9255,
+        "lon": 67.1101,
+        "x": 695,
+        "y": 180,
+        "lanes": 3,
+        "capacity_vpm": 42,
+        "signal_cycle_sec": 95,
+        "description": "Recreational frontage with intermittent roadside parking and U-turn weaving."
+      },
+      {
+        "id": "CAM-06",
+        "name": "NED / KU Gate",
+        "lat": 24.9334,
+        "lon": 67.1208,
+        "x": 845,
+        "y": 230,
+        "lanes": 3,
+        "capacity_vpm": 44,
+        "signal_cycle_sec": 105,
+        "description": "University corridor terminal node with sharp morning/afternoon academic surges."
+      }
+    ],
+    "congestion_dist_test": [
+      10335,
+      3806,
+      2059
+    ]
+  },
+  "models": {
+    "Historical Average": {
+      "overall": {
+        "regression": {
+          "mae": 17.492,
+          "rmse": 22.311,
+          "wape_pct": 20.63,
+          "r2": 0.8362
+        },
+        "classification": {
+          "accuracy": 0.8248,
+          "macro_f1": 0.7649,
+          "macro_precision": 0.7724,
+          "macro_recall": 0.7593,
+          "confusion_matrix": [
+            [
+              9585,
+              747,
+              3
+            ],
+            [
+              1195,
+              2169,
+              442
+            ],
+            [
+              8,
+              444,
+              1607
+            ]
+          ]
+        }
+      },
+      "per_horizon": {
+        "5m": {
+          "regression": {
+            "mae": 17.45,
+            "rmse": 22.297,
+            "wape_pct": 20.57,
+            "r2": 0.8364
+          },
+          "classification": {
+            "accuracy": 0.8244,
+            "macro_f1": 0.7651,
+            "macro_precision": 0.7725,
+            "macro_recall": 0.7591,
+            "confusion_matrix": [
+              [
+                3184,
+                253,
+                2
+              ],
+              [
+                392,
+                734,
+                145
+              ],
+              [
+                3,
+                153,
+                534
+              ]
+            ]
+          }
+        },
+        "10m": {
+          "regression": {
+            "mae": 17.518,
+            "rmse": 22.33,
+            "wape_pct": 20.67,
+            "r2": 0.8359
+          },
+          "classification": {
+            "accuracy": 0.8237,
+            "macro_f1": 0.7634,
+            "macro_precision": 0.7723,
+            "macro_recall": 0.7561,
+            "confusion_matrix": [
+              [
+                3194,
+                251,
+                0
+              ],
+              [
+                400,
+                727,
+                142
+              ],
+              [
+                3,
+                156,
+                527
+              ]
+            ]
+          }
+        },
+        "15m": {
+          "regression": {
+            "mae": 17.507,
+            "rmse": 22.307,
+            "wape_pct": 20.67,
+            "r2": 0.8363
+          },
+          "classification": {
+            "accuracy": 0.8261,
+            "macro_f1": 0.7662,
+            "macro_precision": 0.7725,
+            "macro_recall": 0.7627,
+            "confusion_matrix": [
+              [
+                3207,
+                243,
+                1
+              ],
+              [
+                403,
+                708,
+                155
+              ],
+              [
+                2,
+                135,
+                546
+              ]
+            ]
+          }
+        }
+      },
+      "per_camera": {
+        "CAM-01": {
+          "name": "Jail Chowrangi",
+          "regression": {
+            "mae": 20.182,
+            "rmse": 25.49,
+            "wape_pct": 20.83,
+            "r2": 0.828
+          },
+          "classification": {
+            "accuracy": 0.8326,
+            "macro_f1": 0.7838,
+            "macro_precision": 0.8113,
+            "macro_recall": 0.7634,
+            "confusion_matrix": [
+              [
+                1511,
+                79,
+                0
+              ],
+              [
+                205,
+                470,
+                48
+              ],
+              [
+                6,
+                114,
+                267
+              ]
+            ]
+          }
+        },
+        "CAM-02": {
+          "name": "Hassan Square",
+          "regression": {
+            "mae": 16.792,
+            "rmse": 21.712,
+            "wape_pct": 19.1,
+            "r2": 0.8532
+          },
+          "classification": {
+            "accuracy": 0.8444,
+            "macro_f1": 0.7782,
+            "macro_precision": 0.7769,
+            "macro_recall": 0.7801,
+            "confusion_matrix": [
+              [
+                1664,
+                130,
+                0
+              ],
+              [
+                145,
+                354,
+                80
+              ],
+              [
+                0,
+                65,
+                262
+              ]
+            ]
+          }
+        },
+        "CAM-03": {
+          "name": "Bait-ul-Mukarram",
+          "regression": {
+            "mae": 17.589,
+            "rmse": 22.395,
+            "wape_pct": 20.58,
+            "r2": 0.8234
+          },
+          "classification": {
+            "accuracy": 0.8348,
+            "macro_f1": 0.7661,
+            "macro_precision": 0.8046,
+            "macro_recall": 0.7377,
+            "confusion_matrix": [
+              [
+                1708,
+                92,
+                0
+              ],
+              [
+                239,
+                323,
+                26
+              ],
+              [
+                0,
+                89,
+                223
+              ]
+            ]
+          }
+        },
+        "CAM-04": {
+          "name": "NIPA Chowrangi",
+          "regression": {
+            "mae": 17.796,
+            "rmse": 22.049,
+            "wape_pct": 21.47,
+            "r2": 0.8376
+          },
+          "classification": {
+            "accuracy": 0.8352,
+            "macro_f1": 0.7924,
+            "macro_precision": 0.7855,
+            "macro_recall": 0.8043,
+            "confusion_matrix": [
+              [
+                1555,
+                155,
+                0
+              ],
+              [
+                171,
+                369,
+                89
+              ],
+              [
+                2,
+                28,
+                331
+              ]
+            ]
+          }
+        },
+        "CAM-05": {
+          "name": "Safari Park",
+          "regression": {
+            "mae": 15.908,
+            "rmse": 20.607,
+            "wape_pct": 21.03,
+            "r2": 0.8124
+          },
+          "classification": {
+            "accuracy": 0.7737,
+            "macro_f1": 0.6972,
+            "macro_precision": 0.696,
+            "macro_recall": 0.7029,
+            "confusion_matrix": [
+              [
+                1539,
+                165,
+                3
+              ],
+              [
+                246,
+                317,
+                115
+              ],
+              [
+                0,
+                82,
+                233
+              ]
+            ]
+          }
+        },
+        "CAM-06": {
+          "name": "NED / KU Gate",
+          "regression": {
+            "mae": 16.683,
+            "rmse": 21.29,
+            "wape_pct": 20.9,
+            "r2": 0.8428
+          },
+          "classification": {
+            "accuracy": 0.8278,
+            "macro_f1": 0.7656,
+            "macro_precision": 0.7691,
+            "macro_recall": 0.7647,
+            "confusion_matrix": [
+              [
+                1608,
+                126,
+                0
+              ],
+              [
+                189,
+                336,
+                84
+              ],
+              [
+                0,
+                66,
+                291
+              ]
+            ]
+          }
+        }
+      },
+      "latency_ms_64win": 0.187
+    },
+    "Ridge ML": {
+      "overall": {
+        "regression": {
+          "mae": 14.429,
+          "rmse": 18.526,
+          "wape_pct": 17.02,
+          "r2": 0.8871
+        },
+        "classification": {
+          "accuracy": 0.8483,
+          "macro_f1": 0.795,
+          "macro_precision": 0.8023,
+          "macro_recall": 0.799,
+          "confusion_matrix": [
+            [
+              9781,
+              546,
+              8
+            ],
+            [
+              1163,
+              2124,
+              519
+            ],
+            [
+              8,
+              213,
+              1838
+            ]
+          ]
+        }
+      },
+      "per_horizon": {
+        "5m": {
+          "regression": {
+            "mae": 11.745,
+            "rmse": 14.899,
+            "wape_pct": 13.84,
+            "r2": 0.927
+          },
+          "classification": {
+            "accuracy": 0.8704,
+            "macro_f1": 0.8275,
+            "macro_precision": 0.8343,
+            "macro_recall": 0.829,
+            "confusion_matrix": [
+              [
+                3280,
+                159,
+                0
+              ],
+              [
+                334,
+                792,
+                145
+              ],
+              [
+                2,
+                60,
+                628
+              ]
+            ]
+          }
+        },
+        "10m": {
+          "regression": {
+            "mae": 14.849,
+            "rmse": 18.862,
+            "wape_pct": 17.52,
+            "r2": 0.8829
+          },
+          "classification": {
+            "accuracy": 0.8483,
+            "macro_f1": 0.7957,
+            "macro_precision": 0.8018,
+            "macro_recall": 0.8008,
+            "confusion_matrix": [
+              [
+                3255,
+                189,
+                1
+              ],
+              [
+                384,
+                710,
+                175
+              ],
+              [
+                1,
+                69,
+                616
+              ]
+            ]
+          }
+        },
+        "15m": {
+          "regression": {
+            "mae": 16.692,
+            "rmse": 21.256,
+            "wape_pct": 19.71,
+            "r2": 0.8514
+          },
+          "classification": {
+            "accuracy": 0.8263,
+            "macro_f1": 0.7609,
+            "macro_precision": 0.7696,
+            "macro_recall": 0.7672,
+            "confusion_matrix": [
+              [
+                3246,
+                198,
+                7
+              ],
+              [
+                445,
+                622,
+                199
+              ],
+              [
+                5,
+                84,
+                594
+              ]
+            ]
+          }
+        }
+      },
+      "per_camera": {
+        "CAM-01": {
+          "name": "Jail Chowrangi",
+          "regression": {
+            "mae": 15.68,
+            "rmse": 20.265,
+            "wape_pct": 16.18,
+            "r2": 0.8913
+          },
+          "classification": {
+            "accuracy": 0.8381,
+            "macro_f1": 0.7936,
+            "macro_precision": 0.8065,
+            "macro_recall": 0.8069,
+            "confusion_matrix": [
+              [
+                1517,
+                72,
+                1
+              ],
+              [
+                217,
+                384,
+                122
+              ],
+              [
+                0,
+                25,
+                362
+              ]
+            ]
+          }
+        },
+        "CAM-02": {
+          "name": "Hassan Square",
+          "regression": {
+            "mae": 14.867,
+            "rmse": 19.108,
+            "wape_pct": 16.91,
+            "r2": 0.8863
+          },
+          "classification": {
+            "accuracy": 0.8585,
+            "macro_f1": 0.7867,
+            "macro_precision": 0.7947,
+            "macro_recall": 0.794,
+            "confusion_matrix": [
+              [
+                1715,
+                75,
+                4
+              ],
+              [
+                163,
+                314,
+                102
+              ],
+              [
+                3,
+                35,
+                289
+              ]
+            ]
+          }
+        },
+        "CAM-03": {
+          "name": "Bait-ul-Mukarram",
+          "regression": {
+            "mae": 14.44,
+            "rmse": 18.43,
+            "wape_pct": 16.9,
+            "r2": 0.8804
+          },
+          "classification": {
+            "accuracy": 0.8819,
+            "macro_f1": 0.8514,
+            "macro_precision": 0.8508,
+            "macro_recall": 0.8554,
+            "confusion_matrix": [
+              [
+                1688,
+                111,
+                1
+              ],
+              [
+                152,
+                394,
+                42
+              ],
+              [
+                0,
+                13,
+                299
+              ]
+            ]
+          }
+        },
+        "CAM-04": {
+          "name": "NIPA Chowrangi",
+          "regression": {
+            "mae": 14.401,
+            "rmse": 18.595,
+            "wape_pct": 17.37,
+            "r2": 0.8845
+          },
+          "classification": {
+            "accuracy": 0.82,
+            "macro_f1": 0.7381,
+            "macro_precision": 0.7911,
+            "macro_recall": 0.7525,
+            "confusion_matrix": [
+              [
+                1660,
+                49,
+                1
+              ],
+              [
+                314,
+                210,
+                105
+              ],
+              [
+                3,
+                14,
+                344
+              ]
+            ]
+          }
+        },
+        "CAM-05": {
+          "name": "Safari Park",
+          "regression": {
+            "mae": 13.206,
+            "rmse": 16.844,
+            "wape_pct": 17.46,
+            "r2": 0.8746
+          },
+          "classification": {
+            "accuracy": 0.8315,
+            "macro_f1": 0.7806,
+            "macro_precision": 0.801,
+            "macro_recall": 0.7662,
+            "confusion_matrix": [
+              [
+                1552,
+                155,
+                0
+              ],
+              [
+                161,
+                477,
+                40
+              ],
+              [
+                2,
+                97,
+                216
+              ]
+            ]
+          }
+        },
+        "CAM-06": {
+          "name": "NED / KU Gate",
+          "regression": {
+            "mae": 13.978,
+            "rmse": 17.727,
+            "wape_pct": 17.51,
+            "r2": 0.891
+          },
+          "classification": {
+            "accuracy": 0.86,
+            "macro_f1": 0.8016,
+            "macro_precision": 0.8058,
+            "macro_recall": 0.8121,
+            "confusion_matrix": [
+              [
+                1649,
+                84,
+                1
+              ],
+              [
+                156,
+                345,
+                108
+              ],
+              [
+                0,
+                29,
+                328
+              ]
+            ]
+          }
+        }
+      },
+      "latency_ms_64win": 0.478
+    },
+    "TCN-GRU (No Graph)": {
+      "overall": {
+        "regression": {
+          "mae": 13.879,
+          "rmse": 17.697,
+          "wape_pct": 16.37,
+          "r2": 0.897
+        },
+        "classification": {
+          "accuracy": 0.9017,
+          "macro_f1": 0.8725,
+          "macro_precision": 0.8675,
+          "macro_recall": 0.8782,
+          "confusion_matrix": [
+            [
+              9770,
+              565,
+              0
+            ],
+            [
+              526,
+              2962,
+              318
+            ],
+            [
+              0,
+              183,
+              1876
+            ]
+          ]
+        }
+      },
+      "per_horizon": {
+        "5m": {
+          "regression": {
+            "mae": 11.841,
+            "rmse": 15.022,
+            "wape_pct": 13.96,
+            "r2": 0.9257
+          },
+          "classification": {
+            "accuracy": 0.9313,
+            "macro_f1": 0.9121,
+            "macro_precision": 0.9093,
+            "macro_recall": 0.9152,
+            "confusion_matrix": [
+              [
+                3310,
+                129,
+                0
+              ],
+              [
+                132,
+                1069,
+                70
+              ],
+              [
+                0,
+                40,
+                650
+              ]
+            ]
+          }
+        },
+        "10m": {
+          "regression": {
+            "mae": 14.174,
+            "rmse": 17.991,
+            "wape_pct": 16.72,
+            "r2": 0.8935
+          },
+          "classification": {
+            "accuracy": 0.9019,
+            "macro_f1": 0.8727,
+            "macro_precision": 0.8676,
+            "macro_recall": 0.8785,
+            "confusion_matrix": [
+              [
+                3255,
+                190,
+                0
+              ],
+              [
+                173,
+                991,
+                105
+              ],
+              [
+                0,
+                62,
+                624
+              ]
+            ]
+          }
+        },
+        "15m": {
+          "regression": {
+            "mae": 15.623,
+            "rmse": 19.754,
+            "wape_pct": 18.45,
+            "r2": 0.8716
+          },
+          "classification": {
+            "accuracy": 0.872,
+            "macro_f1": 0.8328,
+            "macro_precision": 0.8258,
+            "macro_recall": 0.8409,
+            "confusion_matrix": [
+              [
+                3205,
+                246,
+                0
+              ],
+              [
+                221,
+                902,
+                143
+              ],
+              [
+                0,
+                81,
+                602
+              ]
+            ]
+          }
+        }
+      },
+      "per_camera": {
+        "CAM-01": {
+          "name": "Jail Chowrangi",
+          "regression": {
+            "mae": 15.501,
+            "rmse": 19.685,
+            "wape_pct": 16.0,
+            "r2": 0.8974
+          },
+          "classification": {
+            "accuracy": 0.8985,
+            "macro_f1": 0.8798,
+            "macro_precision": 0.8712,
+            "macro_recall": 0.8894,
+            "confusion_matrix": [
+              [
+                1475,
+                115,
+                0
+              ],
+              [
+                66,
+                597,
+                60
+              ],
+              [
+                0,
+                33,
+                354
+              ]
+            ]
+          }
+        },
+        "CAM-02": {
+          "name": "Hassan Square",
+          "regression": {
+            "mae": 13.923,
+            "rmse": 17.966,
+            "wape_pct": 15.84,
+            "r2": 0.8995
+          },
+          "classification": {
+            "accuracy": 0.8993,
+            "macro_f1": 0.8533,
+            "macro_precision": 0.8417,
+            "macro_recall": 0.8674,
+            "confusion_matrix": [
+              [
+                1696,
+                98,
+                0
+              ],
+              [
+                64,
+                437,
+                78
+              ],
+              [
+                0,
+                32,
+                295
+              ]
+            ]
+          }
+        },
+        "CAM-03": {
+          "name": "Bait-ul-Mukarram",
+          "regression": {
+            "mae": 13.519,
+            "rmse": 17.266,
+            "wape_pct": 15.82,
+            "r2": 0.895
+          },
+          "classification": {
+            "accuracy": 0.9144,
+            "macro_f1": 0.8909,
+            "macro_precision": 0.8849,
+            "macro_recall": 0.898,
+            "confusion_matrix": [
+              [
+                1707,
+                93,
+                0
+              ],
+              [
+                88,
+                463,
+                37
+              ],
+              [
+                0,
+                13,
+                299
+              ]
+            ]
+          }
+        },
+        "CAM-04": {
+          "name": "NIPA Chowrangi",
+          "regression": {
+            "mae": 13.95,
+            "rmse": 17.648,
+            "wape_pct": 16.83,
+            "r2": 0.8959
+          },
+          "classification": {
+            "accuracy": 0.9059,
+            "macro_f1": 0.885,
+            "macro_precision": 0.8883,
+            "macro_recall": 0.8833,
+            "confusion_matrix": [
+              [
+                1633,
+                77,
+                0
+              ],
+              [
+                121,
+                472,
+                36
+              ],
+              [
+                0,
+                20,
+                341
+              ]
+            ]
+          }
+        },
+        "CAM-05": {
+          "name": "Safari Park",
+          "regression": {
+            "mae": 13.063,
+            "rmse": 16.644,
+            "wape_pct": 17.27,
+            "r2": 0.8776
+          },
+          "classification": {
+            "accuracy": 0.8785,
+            "macro_f1": 0.8414,
+            "macro_precision": 0.8444,
+            "macro_recall": 0.8386,
+            "confusion_matrix": [
+              [
+                1608,
+                99,
+                0
+              ],
+              [
+                126,
+                501,
+                51
+              ],
+              [
+                0,
+                52,
+                263
+              ]
+            ]
+          }
+        },
+        "CAM-06": {
+          "name": "NED / KU Gate",
+          "regression": {
+            "mae": 13.318,
+            "rmse": 16.801,
+            "wape_pct": 16.68,
+            "r2": 0.9021
+          },
+          "classification": {
+            "accuracy": 0.9137,
+            "macro_f1": 0.882,
+            "macro_precision": 0.8754,
+            "macro_recall": 0.8892,
+            "confusion_matrix": [
+              [
+                1651,
+                83,
+                0
+              ],
+              [
+                61,
+                492,
+                56
+              ],
+              [
+                0,
+                33,
+                324
+              ]
+            ]
+          }
+        }
+      },
+      "latency_ms_64win": 6.765,
+      "history": {
+        "train_loss": [
+          0.31262,
+          0.18291,
+          0.17552,
+          0.17159,
+          0.16866,
+          0.16665,
+          0.16165,
+          0.16098,
+          0.15912,
+          0.15749,
+          0.1566,
+          0.15485,
+          0.1548,
+          0.15431
+        ],
+        "val_mae_norm": [
+          0.2589,
+          0.26374,
+          0.24844,
+          0.24866,
+          0.24427,
+          0.24252,
+          0.23063,
+          0.22812,
+          0.2281,
+          0.2263,
+          0.22521,
+          0.22141,
+          0.22741,
+          0.22214
+        ],
+        "val_acc": [
+          0.89343,
+          0.90037,
+          0.91117,
+          0.91265,
+          0.91087,
+          0.90847,
+          0.90853,
+          0.91019,
+          0.91664,
+          0.91516,
+          0.91516,
+          0.91479,
+          0.91639,
+          0.91565
+        ]
+      },
+      "param_count": 4840
+    },
+    "Fixed-Graph ST-GNN": {
+      "overall": {
+        "regression": {
+          "mae": 13.905,
+          "rmse": 17.743,
+          "wape_pct": 16.4,
+          "r2": 0.8964
+        },
+        "classification": {
+          "accuracy": 0.9022,
+          "macro_f1": 0.8718,
+          "macro_precision": 0.8686,
+          "macro_recall": 0.8761,
+          "confusion_matrix": [
+            [
+              9828,
+              507,
+              0
+            ],
+            [
+              571,
+              2907,
+              328
+            ],
+            [
+              0,
+              178,
+              1881
+            ]
+          ]
+        }
+      },
+      "per_horizon": {
+        "5m": {
+          "regression": {
+            "mae": 11.822,
+            "rmse": 14.975,
+            "wape_pct": 13.93,
+            "r2": 0.9262
+          },
+          "classification": {
+            "accuracy": 0.9304,
+            "macro_f1": 0.9104,
+            "macro_precision": 0.9088,
+            "macro_recall": 0.9127,
+            "confusion_matrix": [
+              [
+                3320,
+                119,
+                0
+              ],
+              [
+                145,
+                1052,
+                74
+              ],
+              [
+                0,
+                38,
+                652
+              ]
+            ]
+          }
+        },
+        "10m": {
+          "regression": {
+            "mae": 14.217,
+            "rmse": 18.04,
+            "wape_pct": 16.77,
+            "r2": 0.8929
+          },
+          "classification": {
+            "accuracy": 0.9022,
+            "macro_f1": 0.8715,
+            "macro_precision": 0.8686,
+            "macro_recall": 0.8756,
+            "confusion_matrix": [
+              [
+                3277,
+                168,
+                0
+              ],
+              [
+                190,
+                970,
+                109
+              ],
+              [
+                0,
+                61,
+                625
+              ]
+            ]
+          }
+        },
+        "15m": {
+          "regression": {
+            "mae": 15.675,
+            "rmse": 19.869,
+            "wape_pct": 18.51,
+            "r2": 0.8701
+          },
+          "classification": {
+            "accuracy": 0.8741,
+            "macro_f1": 0.8334,
+            "macro_precision": 0.8286,
+            "macro_recall": 0.8399,
+            "confusion_matrix": [
+              [
+                3231,
+                220,
+                0
+              ],
+              [
+                236,
+                885,
+                145
+              ],
+              [
+                0,
+                79,
+                604
+              ]
+            ]
+          }
+        }
+      },
+      "per_camera": {
+        "CAM-01": {
+          "name": "Jail Chowrangi",
+          "regression": {
+            "mae": 15.552,
+            "rmse": 19.8,
+            "wape_pct": 16.05,
+            "r2": 0.8962
+          },
+          "classification": {
+            "accuracy": 0.9004,
+            "macro_f1": 0.8811,
+            "macro_precision": 0.8736,
+            "macro_recall": 0.8895,
+            "confusion_matrix": [
+              [
+                1487,
+                103,
+                0
+              ],
+              [
+                74,
+                588,
+                61
+              ],
+              [
+                0,
+                31,
+                356
+              ]
+            ]
+          }
+        },
+        "CAM-02": {
+          "name": "Hassan Square",
+          "regression": {
+            "mae": 13.885,
+            "rmse": 17.915,
+            "wape_pct": 15.79,
+            "r2": 0.9
+          },
+          "classification": {
+            "accuracy": 0.8974,
+            "macro_f1": 0.8489,
+            "macro_precision": 0.838,
+            "macro_recall": 0.8635,
+            "confusion_matrix": [
+              [
+                1701,
+                93,
+                0
+              ],
+              [
+                69,
+                425,
+                85
+              ],
+              [
+                0,
+                30,
+                297
+              ]
+            ]
+          }
+        },
+        "CAM-03": {
+          "name": "Bait-ul-Mukarram",
+          "regression": {
+            "mae": 13.516,
+            "rmse": 17.248,
+            "wape_pct": 15.82,
+            "r2": 0.8952
+          },
+          "classification": {
+            "accuracy": 0.9178,
+            "macro_f1": 0.894,
+            "macro_precision": 0.8914,
+            "macro_recall": 0.8984,
+            "confusion_matrix": [
+              [
+                1722,
+                78,
+                0
+              ],
+              [
+                96,
+                455,
+                37
+              ],
+              [
+                0,
+                11,
+                301
+              ]
+            ]
+          }
+        },
+        "CAM-04": {
+          "name": "NIPA Chowrangi",
+          "regression": {
+            "mae": 14.03,
+            "rmse": 17.757,
+            "wape_pct": 16.93,
+            "r2": 0.8946
+          },
+          "classification": {
+            "accuracy": 0.9093,
+            "macro_f1": 0.8894,
+            "macro_precision": 0.895,
+            "macro_recall": 0.8857,
+            "confusion_matrix": [
+              [
+                1640,
+                70,
+                0
+              ],
+              [
+                123,
+                474,
+                32
+              ],
+              [
+                0,
+                20,
+                341
+              ]
+            ]
+          }
+        },
+        "CAM-05": {
+          "name": "Safari Park",
+          "regression": {
+            "mae": 13.149,
+            "rmse": 16.811,
+            "wape_pct": 17.38,
+            "r2": 0.8751
+          },
+          "classification": {
+            "accuracy": 0.8767,
+            "macro_f1": 0.8366,
+            "macro_precision": 0.842,
+            "macro_recall": 0.832,
+            "confusion_matrix": [
+              [
+                1620,
+                87,
+                0
+              ],
+              [
+                139,
+                485,
+                54
+              ],
+              [
+                0,
+                53,
+                262
+              ]
+            ]
+          }
+        },
+        "CAM-06": {
+          "name": "NED / KU Gate",
+          "regression": {
+            "mae": 13.295,
+            "rmse": 16.75,
+            "wape_pct": 16.65,
+            "r2": 0.9027
+          },
+          "classification": {
+            "accuracy": 0.9119,
+            "macro_f1": 0.8783,
+            "macro_precision": 0.8735,
+            "macro_recall": 0.884,
+            "confusion_matrix": [
+              [
+                1658,
+                76,
+                0
+              ],
+              [
+                70,
+                480,
+                59
+              ],
+              [
+                0,
+                33,
+                324
+              ]
+            ]
+          }
+        }
+      },
+      "latency_ms_64win": 5.657,
+      "history": {
+        "train_loss": [
+          0.3034,
+          0.17794,
+          0.17195,
+          0.1713,
+          0.16608,
+          0.16344,
+          0.15922,
+          0.15766,
+          0.15677,
+          0.1562,
+          0.15514,
+          0.15347,
+          0.153,
+          0.15223
+        ],
+        "val_mae_norm": [
+          0.25116,
+          0.25125,
+          0.24568,
+          0.24926,
+          0.23828,
+          0.25404,
+          0.22665,
+          0.22732,
+          0.22441,
+          0.22781,
+          0.22152,
+          0.22092,
+          0.22509,
+          0.22284
+        ],
+        "val_acc": [
+          0.89834,
+          0.91105,
+          0.91664,
+          0.90743,
+          0.91357,
+          0.91031,
+          0.91001,
+          0.91381,
+          0.91762,
+          0.914,
+          0.91614,
+          0.91572,
+          0.9167,
+          0.91664
+        ]
+      },
+      "param_count": 4840
+    },
+    "AHGTN (Proposed)": {
+      "overall": {
+        "regression": {
+          "mae": 13.867,
+          "rmse": 17.721,
+          "wape_pct": 16.36,
+          "r2": 0.8967
+        },
+        "classification": {
+          "accuracy": 0.9016,
+          "macro_f1": 0.8715,
+          "macro_precision": 0.8708,
+          "macro_recall": 0.8731,
+          "confusion_matrix": [
+            [
+              9843,
+              492,
+              0
+            ],
+            [
+              609,
+              2899,
+              298
+            ],
+            [
+              0,
+              195,
+              1864
+            ]
+          ]
+        }
+      },
+      "per_horizon": {
+        "5m": {
+          "regression": {
+            "mae": 11.761,
+            "rmse": 15.0,
+            "wape_pct": 13.86,
+            "r2": 0.926
+          },
+          "classification": {
+            "accuracy": 0.9322,
+            "macro_f1": 0.9121,
+            "macro_precision": 0.9115,
+            "macro_recall": 0.913,
+            "confusion_matrix": [
+              [
+                3323,
+                116,
+                0
+              ],
+              [
+                137,
+                1067,
+                67
+              ],
+              [
+                0,
+                46,
+                644
+              ]
+            ]
+          }
+        },
+        "10m": {
+          "regression": {
+            "mae": 14.205,
+            "rmse": 18.015,
+            "wape_pct": 16.76,
+            "r2": 0.8932
+          },
+          "classification": {
+            "accuracy": 0.8998,
+            "macro_f1": 0.8685,
+            "macro_precision": 0.8686,
+            "macro_recall": 0.8695,
+            "confusion_matrix": [
+              [
+                3285,
+                160,
+                0
+              ],
+              [
+                212,
+                955,
+                102
+              ],
+              [
+                0,
+                67,
+                619
+              ]
+            ]
+          }
+        },
+        "15m": {
+          "regression": {
+            "mae": 15.634,
+            "rmse": 19.812,
+            "wape_pct": 18.46,
+            "r2": 0.8709
+          },
+          "classification": {
+            "accuracy": 0.8728,
+            "macro_f1": 0.8336,
+            "macro_precision": 0.8318,
+            "macro_recall": 0.8367,
+            "confusion_matrix": [
+              [
+                3235,
+                216,
+                0
+              ],
+              [
+                260,
+                877,
+                129
+              ],
+              [
+                0,
+                82,
+                601
+              ]
+            ]
+          }
+        }
+      },
+      "per_camera": {
+        "CAM-01": {
+          "name": "Jail Chowrangi",
+          "regression": {
+            "mae": 15.658,
+            "rmse": 19.885,
+            "wape_pct": 16.16,
+            "r2": 0.8953
+          },
+          "classification": {
+            "accuracy": 0.9059,
+            "macro_f1": 0.8868,
+            "macro_precision": 0.883,
+            "macro_recall": 0.8909,
+            "confusion_matrix": [
+              [
+                1504,
+                86,
+                0
+              ],
+              [
+                81,
+                589,
+                53
+              ],
+              [
+                0,
+                34,
+                353
+              ]
+            ]
+          }
+        },
+        "CAM-02": {
+          "name": "Hassan Square",
+          "regression": {
+            "mae": 13.961,
+            "rmse": 17.983,
+            "wape_pct": 15.88,
+            "r2": 0.8993
+          },
+          "classification": {
+            "accuracy": 0.8956,
+            "macro_f1": 0.8491,
+            "macro_precision": 0.8429,
+            "macro_recall": 0.8577,
+            "confusion_matrix": [
+              [
+                1705,
+                89,
+                0
+              ],
+              [
+                88,
+                419,
+                72
+              ],
+              [
+                0,
+                33,
+                294
+              ]
+            ]
+          }
+        },
+        "CAM-03": {
+          "name": "Bait-ul-Mukarram",
+          "regression": {
+            "mae": 13.58,
+            "rmse": 17.36,
+            "wape_pct": 15.89,
+            "r2": 0.8939
+          },
+          "classification": {
+            "accuracy": 0.9156,
+            "macro_f1": 0.8919,
+            "macro_precision": 0.8916,
+            "macro_recall": 0.8935,
+            "confusion_matrix": [
+              [
+                1722,
+                78,
+                0
+              ],
+              [
+                103,
+                452,
+                33
+              ],
+              [
+                0,
+                14,
+                298
+              ]
+            ]
+          }
+        },
+        "CAM-04": {
+          "name": "NIPA Chowrangi",
+          "regression": {
+            "mae": 13.985,
+            "rmse": 17.756,
+            "wape_pct": 16.87,
+            "r2": 0.8947
+          },
+          "classification": {
+            "accuracy": 0.9052,
+            "macro_f1": 0.8826,
+            "macro_precision": 0.891,
+            "macro_recall": 0.8771,
+            "confusion_matrix": [
+              [
+                1645,
+                65,
+                0
+              ],
+              [
+                134,
+                461,
+                34
+              ],
+              [
+                0,
+                23,
+                338
+              ]
+            ]
+          }
+        },
+        "CAM-05": {
+          "name": "Safari Park",
+          "regression": {
+            "mae": 12.886,
+            "rmse": 16.459,
+            "wape_pct": 17.03,
+            "r2": 0.8803
+          },
+          "classification": {
+            "accuracy": 0.8722,
+            "macro_f1": 0.8321,
+            "macro_precision": 0.8377,
+            "macro_recall": 0.8269,
+            "confusion_matrix": [
+              [
+                1608,
+                99,
+                0
+              ],
+              [
+                137,
+                490,
+                51
+              ],
+              [
+                0,
+                58,
+                257
+              ]
+            ]
+          }
+        },
+        "CAM-06": {
+          "name": "NED / KU Gate",
+          "regression": {
+            "mae": 13.13,
+            "rmse": 16.667,
+            "wape_pct": 16.45,
+            "r2": 0.9036
+          },
+          "classification": {
+            "accuracy": 0.9152,
+            "macro_f1": 0.8832,
+            "macro_precision": 0.8785,
+            "macro_recall": 0.8885,
+            "confusion_matrix": [
+              [
+                1659,
+                75,
+                0
+              ],
+              [
+                66,
+                488,
+                55
+              ],
+              [
+                0,
+                33,
+                324
+              ]
+            ]
+          }
+        }
+      },
+      "latency_ms_64win": 6.731,
+      "history": {
+        "train_loss": [
+          0.31837,
+          0.18211,
+          0.17306,
+          0.174,
+          0.16782,
+          0.16547,
+          0.16095,
+          0.15952,
+          0.15806,
+          0.16116,
+          0.15704,
+          0.15554,
+          0.15512,
+          0.154,
+          0.15309,
+          0.153
+        ],
+        "val_mae_norm": [
+          0.26516,
+          0.25282,
+          0.23898,
+          0.25373,
+          0.24288,
+          0.24133,
+          0.22983,
+          0.24114,
+          0.23736,
+          0.22878,
+          0.22177,
+          0.2229,
+          0.22467,
+          0.22183,
+          0.22522,
+          0.21966
+        ],
+        "val_acc": [
+          0.89546,
+          0.90786,
+          0.91467,
+          0.90393,
+          0.91203,
+          0.9132,
+          0.9116,
+          0.91013,
+          0.91627,
+          0.91393,
+          0.91578,
+          0.91326,
+          0.91713,
+          0.91639,
+          0.91756,
+          0.9167
+        ]
+      },
+      "param_count": 4840
+    }
+  },
+  "ablations": {
+    "w/o Adaptive Graph": {
+      "overall": {
+        "regression": {
+          "mae": 13.97,
+          "rmse": 17.799,
+          "wape_pct": 16.48,
+          "r2": 0.8958
+        },
+        "classification": {
+          "accuracy": 0.9021,
+          "macro_f1": 0.8721,
+          "macro_precision": 0.865,
+          "macro_recall": 0.8802,
+          "confusion_matrix": [
+            [
+              9756,
+              579,
+              0
+            ],
+            [
+              486,
+              2973,
+              347
+            ],
+            [
+              0,
+              174,
+              1885
+            ]
+          ]
+        }
+      },
+      "per_horizon": {
+        "5m": {
+          "regression": {
+            "mae": 11.869,
+            "rmse": 15.006,
+            "wape_pct": 13.99,
+            "r2": 0.9259
+          },
+          "classification": {
+            "accuracy": 0.9315,
+            "macro_f1": 0.9111,
+            "macro_precision": 0.9058,
+            "macro_recall": 0.9171,
+            "confusion_matrix": [
+              [
+                3303,
+                136,
+                0
+              ],
+              [
+                116,
+                1075,
+                80
+              ],
+              [
+                0,
+                38,
+                652
+              ]
+            ]
+          }
+        },
+        "10m": {
+          "regression": {
+            "mae": 14.295,
+            "rmse": 18.1,
+            "wape_pct": 16.86,
+            "r2": 0.8922
+          },
+          "classification": {
+            "accuracy": 0.9017,
+            "macro_f1": 0.8708,
+            "macro_precision": 0.8632,
+            "macro_recall": 0.8795,
+            "confusion_matrix": [
+              [
+                3251,
+                194,
+                0
+              ],
+              [
+                158,
+                991,
+                120
+              ],
+              [
+                0,
+                59,
+                627
+              ]
+            ]
+          }
+        },
+        "15m": {
+          "regression": {
+            "mae": 15.746,
+            "rmse": 19.941,
+            "wape_pct": 18.59,
+            "r2": 0.8692
+          },
+          "classification": {
+            "accuracy": 0.8731,
+            "macro_f1": 0.8342,
+            "macro_precision": 0.8261,
+            "macro_recall": 0.8438,
+            "confusion_matrix": [
+              [
+                3202,
+                249,
+                0
+              ],
+              [
+                212,
+                907,
+                147
+              ],
+              [
+                0,
+                77,
+                606
+              ]
+            ]
+          }
+        }
+      },
+      "latency_ms_64win": 5.366
+    },
+    "w/o Physical Graph": {
+      "overall": {
+        "regression": {
+          "mae": 13.974,
+          "rmse": 17.753,
+          "wape_pct": 16.48,
+          "r2": 0.8963
+        },
+        "classification": {
+          "accuracy": 0.9,
+          "macro_f1": 0.8688,
+          "macro_precision": 0.8644,
+          "macro_recall": 0.8745,
+          "confusion_matrix": [
+            [
+              9803,
+              532,
+              0
+            ],
+            [
+              565,
+              2893,
+              348
+            ],
+            [
+              0,
+              175,
+              1884
+            ]
+          ]
+        }
+      },
+      "per_horizon": {
+        "5m": {
+          "regression": {
+            "mae": 11.932,
+            "rmse": 15.089,
+            "wape_pct": 14.06,
+            "r2": 0.9251
+          },
+          "classification": {
+            "accuracy": 0.9302,
+            "macro_f1": 0.9089,
+            "macro_precision": 0.9094,
+            "macro_recall": 0.9091,
+            "confusion_matrix": [
+              [
+                3332,
+                107,
+                0
+              ],
+              [
+                153,
+                1045,
+                73
+              ],
+              [
+                0,
+                44,
+                646
+              ]
+            ]
+          }
+        },
+        "10m": {
+          "regression": {
+            "mae": 14.259,
+            "rmse": 18.009,
+            "wape_pct": 16.82,
+            "r2": 0.8933
+          },
+          "classification": {
+            "accuracy": 0.9,
+            "macro_f1": 0.8691,
+            "macro_precision": 0.8645,
+            "macro_recall": 0.8747,
+            "confusion_matrix": [
+              [
+                3263,
+                182,
+                0
+              ],
+              [
+                184,
+                972,
+                113
+              ],
+              [
+                0,
+                61,
+                625
+              ]
+            ]
+          }
+        },
+        "15m": {
+          "regression": {
+            "mae": 15.731,
+            "rmse": 19.838,
+            "wape_pct": 18.57,
+            "r2": 0.8705
+          },
+          "classification": {
+            "accuracy": 0.8698,
+            "macro_f1": 0.8287,
+            "macro_precision": 0.8205,
+            "macro_recall": 0.8397,
+            "confusion_matrix": [
+              [
+                3208,
+                243,
+                0
+              ],
+              [
+                228,
+                876,
+                162
+              ],
+              [
+                0,
+                70,
+                613
+              ]
+            ]
+          }
+        }
+      },
+      "latency_ms_64win": 5.271
+    },
+    "w/o TCN": {
+      "overall": {
+        "regression": {
+          "mae": 13.775,
+          "rmse": 17.739,
+          "wape_pct": 16.25,
+          "r2": 0.8965
+        },
+        "classification": {
+          "accuracy": 0.904,
+          "macro_f1": 0.8757,
+          "macro_precision": 0.8768,
+          "macro_recall": 0.8746,
+          "confusion_matrix": [
+            [
+              9796,
+              539,
+              0
+            ],
+            [
+              537,
+              3044,
+              225
+            ],
+            [
+              0,
+              255,
+              1804
+            ]
+          ]
+        }
+      },
+      "per_horizon": {
+        "5m": {
+          "regression": {
+            "mae": 11.583,
+            "rmse": 14.765,
+            "wape_pct": 13.65,
+            "r2": 0.9283
+          },
+          "classification": {
+            "accuracy": 0.9335,
+            "macro_f1": 0.9149,
+            "macro_precision": 0.9162,
+            "macro_recall": 0.9138,
+            "confusion_matrix": [
+              [
+                3307,
+                132,
+                0
+              ],
+              [
+                119,
+                1107,
+                45
+              ],
+              [
+                0,
+                63,
+                627
+              ]
+            ]
+          }
+        },
+        "10m": {
+          "regression": {
+            "mae": 14.132,
+            "rmse": 18.035,
+            "wape_pct": 16.67,
+            "r2": 0.893
+          },
+          "classification": {
+            "accuracy": 0.9022,
+            "macro_f1": 0.8734,
+            "macro_precision": 0.8734,
+            "macro_recall": 0.8736,
+            "confusion_matrix": [
+              [
+                3254,
+                191,
+                0
+              ],
+              [
+                172,
+                1019,
+                78
+              ],
+              [
+                0,
+                87,
+                599
+              ]
+            ]
+          }
+        },
+        "15m": {
+          "regression": {
+            "mae": 15.609,
+            "rmse": 20.018,
+            "wape_pct": 18.43,
+            "r2": 0.8682
+          },
+          "classification": {
+            "accuracy": 0.8761,
+            "macro_f1": 0.8381,
+            "macro_precision": 0.8401,
+            "macro_recall": 0.8363,
+            "confusion_matrix": [
+              [
+                3235,
+                216,
+                0
+              ],
+              [
+                246,
+                918,
+                102
+              ],
+              [
+                0,
+                105,
+                578
+              ]
+            ]
+          }
+        }
+      },
+      "latency_ms_64win": 2.697
+    },
+    "w/o GRU": {
+      "overall": {
+        "regression": {
+          "mae": 13.943,
+          "rmse": 17.906,
+          "wape_pct": 16.45,
+          "r2": 0.8945
+        },
+        "classification": {
+          "accuracy": 0.9009,
+          "macro_f1": 0.8713,
+          "macro_precision": 0.8793,
+          "macro_recall": 0.8638,
+          "confusion_matrix": [
+            [
+              9867,
+              468,
+              0
+            ],
+            [
+              663,
+              2956,
+              187
+            ],
+            [
+              0,
+              288,
+              1771
+            ]
+          ]
+        }
+      },
+      "per_horizon": {
+        "5m": {
+          "regression": {
+            "mae": 11.77,
+            "rmse": 14.955,
+            "wape_pct": 13.87,
+            "r2": 0.9264
+          },
+          "classification": {
+            "accuracy": 0.9313,
+            "macro_f1": 0.9131,
+            "macro_precision": 0.918,
+            "macro_recall": 0.9084,
+            "confusion_matrix": [
+              [
+                3318,
+                121,
+                0
+              ],
+              [
+                147,
+                1086,
+                38
+              ],
+              [
+                0,
+                65,
+                625
+              ]
+            ]
+          }
+        },
+        "10m": {
+          "regression": {
+            "mae": 14.312,
+            "rmse": 18.208,
+            "wape_pct": 16.88,
+            "r2": 0.8909
+          },
+          "classification": {
+            "accuracy": 0.8989,
+            "macro_f1": 0.8684,
+            "macro_precision": 0.8754,
+            "macro_recall": 0.8619,
+            "confusion_matrix": [
+              [
+                3280,
+                165,
+                0
+              ],
+              [
+                216,
+                987,
+                66
+              ],
+              [
+                0,
+                99,
+                587
+              ]
+            ]
+          }
+        },
+        "15m": {
+          "regression": {
+            "mae": 15.748,
+            "rmse": 20.168,
+            "wape_pct": 18.59,
+            "r2": 0.8662
+          },
+          "classification": {
+            "accuracy": 0.8724,
+            "macro_f1": 0.8315,
+            "macro_precision": 0.8431,
+            "macro_recall": 0.8211,
+            "confusion_matrix": [
+              [
+                3269,
+                182,
+                0
+              ],
+              [
+                300,
+                883,
+                83
+              ],
+              [
+                0,
+                124,
+                559
+              ]
+            ]
+          }
+        }
+      },
+      "latency_ms_64win": 3.526
+    },
+    "w/o Context Features": {
+      "overall": {
+        "regression": {
+          "mae": 14.055,
+          "rmse": 18.007,
+          "wape_pct": 16.58,
+          "r2": 0.8933
+        },
+        "classification": {
+          "accuracy": 0.8985,
+          "macro_f1": 0.8671,
+          "macro_precision": 0.8657,
+          "macro_recall": 0.8694,
+          "confusion_matrix": [
+            [
+              9825,
+              510,
+              0
+            ],
+            [
+              620,
+              2869,
+              317
+            ],
+            [
+              0,
+              198,
+              1861
+            ]
+          ]
+        }
+      },
+      "per_horizon": {
+        "5m": {
+          "regression": {
+            "mae": 11.768,
+            "rmse": 14.958,
+            "wape_pct": 13.87,
+            "r2": 0.9264
+          },
+          "classification": {
+            "accuracy": 0.9304,
+            "macro_f1": 0.9096,
+            "macro_precision": 0.9114,
+            "macro_recall": 0.9083,
+            "confusion_matrix": [
+              [
+                3333,
+                106,
+                0
+              ],
+              [
+                156,
+                1049,
+                66
+              ],
+              [
+                0,
+                48,
+                642
+              ]
+            ]
+          }
+        },
+        "10m": {
+          "regression": {
+            "mae": 14.372,
+            "rmse": 18.254,
+            "wape_pct": 16.95,
+            "r2": 0.8904
+          },
+          "classification": {
+            "accuracy": 0.8974,
+            "macro_f1": 0.8659,
+            "macro_precision": 0.8638,
+            "macro_recall": 0.8689,
+            "confusion_matrix": [
+              [
+                3268,
+                177,
+                0
+              ],
+              [
+                203,
+                959,
+                107
+              ],
+              [
+                0,
+                67,
+                619
+              ]
+            ]
+          }
+        },
+        "15m": {
+          "regression": {
+            "mae": 16.025,
+            "rmse": 20.392,
+            "wape_pct": 18.92,
+            "r2": 0.8632
+          },
+          "classification": {
+            "accuracy": 0.8676,
+            "macro_f1": 0.8257,
+            "macro_precision": 0.8223,
+            "macro_recall": 0.8309,
+            "confusion_matrix": [
+              [
+                3224,
+                227,
+                0
+              ],
+              [
+                261,
+                861,
+                144
+              ],
+              [
+                0,
+                83,
+                600
+              ]
+            ]
+          }
+        }
+      },
+      "latency_ms_64win": 4.994
+    },
+    "w/o Gated Fusion": {
+      "overall": {
+        "regression": {
+          "mae": 13.997,
+          "rmse": 17.792,
+          "wape_pct": 16.51,
+          "r2": 0.8958
+        },
+        "classification": {
+          "accuracy": 0.8987,
+          "macro_f1": 0.8682,
+          "macro_precision": 0.8623,
+          "macro_recall": 0.8751,
+          "confusion_matrix": [
+            [
+              9760,
+              575,
+              0
+            ],
+            [
+              544,
+              2915,
+              347
+            ],
+            [
+              0,
+              175,
+              1884
+            ]
+          ]
+        }
+      },
+      "per_horizon": {
+        "5m": {
+          "regression": {
+            "mae": 11.898,
+            "rmse": 15.067,
+            "wape_pct": 14.02,
+            "r2": 0.9253
+          },
+          "classification": {
+            "accuracy": 0.928,
+            "macro_f1": 0.9074,
+            "macro_precision": 0.9046,
+            "macro_recall": 0.9107,
+            "confusion_matrix": [
+              [
+                3306,
+                133,
+                0
+              ],
+              [
+                139,
+                1057,
+                75
+              ],
+              [
+                0,
+                42,
+                648
+              ]
+            ]
+          }
+        },
+        "10m": {
+          "regression": {
+            "mae": 14.281,
+            "rmse": 18.041,
+            "wape_pct": 16.85,
+            "r2": 0.8929
+          },
+          "classification": {
+            "accuracy": 0.898,
+            "macro_f1": 0.867,
+            "macro_precision": 0.8607,
+            "macro_recall": 0.8744,
+            "confusion_matrix": [
+              [
+                3250,
+                195,
+                0
+              ],
+              [
+                179,
+                972,
+                118
+              ],
+              [
+                0,
+                59,
+                627
+              ]
+            ]
+          }
+        },
+        "15m": {
+          "regression": {
+            "mae": 15.812,
+            "rmse": 19.929,
+            "wape_pct": 18.67,
+            "r2": 0.8693
+          },
+          "classification": {
+            "accuracy": 0.8702,
+            "macro_f1": 0.83,
+            "macro_precision": 0.8221,
+            "macro_recall": 0.84,
+            "confusion_matrix": [
+              [
+                3204,
+                247,
+                0
+              ],
+              [
+                226,
+                886,
+                154
+              ],
+              [
+                0,
+                74,
+                609
+              ]
+            ]
+          }
+        }
+      },
+      "latency_ms_64win": 4.441
+    }
+  },
+  "camera_held_out": {
+    "camera_id": "CAM-04",
+    "camera_name": "NIPA Chowrangi",
+    "ahgtn_normal": {
+      "regression": {
+        "mae": 13.985,
+        "rmse": 17.756,
+        "wape_pct": 16.87,
+        "r2": 0.8947
+      },
+      "classification": {
+        "accuracy": 0.9052,
+        "macro_f1": 0.8826,
+        "macro_precision": 0.891,
+        "macro_recall": 0.8771,
+        "confusion_matrix": [
+          [
+            1645,
+            65,
+            0
+          ],
+          [
+            134,
+            461,
+            34
+          ],
+          [
+            0,
+            23,
+            338
+          ]
+        ]
+      }
+    },
+    "ahgtn_held_out_masked": {
+      "regression": {
+        "mae": 32.441,
+        "rmse": 39.552,
+        "wape_pct": 39.14,
+        "r2": 0.4773
+      },
+      "classification": {
+        "accuracy": 0.7133,
+        "macro_f1": 0.4829,
+        "macro_precision": 0.4576,
+        "macro_recall": 0.5527,
+        "confusion_matrix": [
+          [
+            1397,
+            313,
+            0
+          ],
+          [
+            100,
+            529,
+            0
+          ],
+          [
+            0,
+            361,
+            0
+          ]
+        ]
+      }
+    },
+    "ha_reference": {
+      "regression": {
+        "mae": 17.796,
+        "rmse": 22.049,
+        "wape_pct": 21.47,
+        "r2": 0.8376
+      },
+      "classification": {
+        "accuracy": 0.8352,
+        "macro_f1": 0.7924,
+        "macro_precision": 0.7855,
+        "macro_recall": 0.8043,
+        "confusion_matrix": [
+          [
+            1555,
+            155,
+            0
+          ],
+          [
+            171,
+            369,
+            89
+          ],
+          [
+            2,
+            28,
+            331
+          ]
+        ]
+      }
+    }
+  },
+  "graphs": {
+    "physical_adj": [
+      [
+        0.7651000022888184,
+        0.23489999771118164,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.2531999945640564,
+        0.5358999967575073,
+        0.21089999377727509,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.303600013256073,
+        0.5016000270843506,
+        0.19480000436306,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.30169999599456787,
+        0.5049999952316284,
+        0.19329999387264252,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.296099990606308,
+        0.503000020980835,
+        0.20090000331401825
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.3806000053882599,
+        0.6194000244140625
+      ]
+    ],
+    "adaptive_adj": [
+      [
+        0.16670000553131104,
+        0.16670000553131104,
+        0.16670000553131104,
+        0.16670000553131104,
+        0.16670000553131104,
+        0.16670000553131104
+      ],
+      [
+        0.16670000553131104,
+        0.16670000553131104,
+        0.16670000553131104,
+        0.16670000553131104,
+        0.16670000553131104,
+        0.16670000553131104
+      ],
+      [
+        0.16670000553131104,
+        0.16670000553131104,
+        0.16670000553131104,
+        0.16670000553131104,
+        0.16670000553131104,
+        0.16670000553131104
+      ],
+      [
+        0.16670000553131104,
+        0.16670000553131104,
+        0.16670000553131104,
+        0.16670000553131104,
+        0.16670000553131104,
+        0.16670000553131104
+      ],
+      [
+        0.16670000553131104,
+        0.16670000553131104,
+        0.16670000553131104,
+        0.16670000553131104,
+        0.16670000553131104,
+        0.16670000553131104
+      ],
+      [
+        0.16670000553131104,
+        0.16670000553131104,
+        0.16670000553131104,
+        0.16670000553131104,
+        0.16670000553131104,
+        0.16670000553131104
+      ]
+    ]
+  },
+  "explainability": {
+    "global": {
+      "base_mae_norm": 0.21654,
+      "ranked_features": [
+        {
+          "feature": "motorcycle_count",
+          "label": "Motorcycle Count",
+          "importance": 0.07492,
+          "share_pct": 19.89,
+          "by_horizon": [
+            0.09373,
+            0.06887,
+            0.06215
+          ]
+        },
+        {
+          "feature": "occupancy",
+          "label": "Road Occupancy",
+          "importance": 0.0654,
+          "share_pct": 17.37,
+          "by_horizon": [
+            0.08564,
+            0.05841,
+            0.05215
+          ]
+        },
+        {
+          "feature": "pcu_flow",
+          "label": "PCU-Weighted Flow",
+          "importance": 0.06212,
+          "share_pct": 16.5,
+          "by_horizon": [
+            0.07806,
+            0.0578,
+            0.0505
+          ]
+        },
+        {
+          "feature": "car_count",
+          "label": "Car Count",
+          "importance": 0.05257,
+          "share_pct": 13.96,
+          "by_horizon": [
+            0.06847,
+            0.04744,
+            0.0418
+          ]
+        },
+        {
+          "feature": "sin_tod",
+          "label": "Time-of-Day (sin)",
+          "importance": 0.0466,
+          "share_pct": 12.38,
+          "by_horizon": [
+            0.03527,
+            0.04986,
+            0.05468
+          ]
+        },
+        {
+          "feature": "cos_tod",
+          "label": "Time-of-Day (cos)",
+          "importance": 0.03464,
+          "share_pct": 9.2,
+          "by_horizon": [
+            0.02754,
+            0.03378,
+            0.04261
+          ]
+        },
+        {
+          "feature": "is_weekend",
+          "label": "Weekend Indicator",
+          "importance": 0.01615,
+          "share_pct": 4.29,
+          "by_horizon": [
+            0.01113,
+            0.01704,
+            0.02028
+          ]
+        },
+        {
+          "feature": "rickshaw_count",
+          "label": "Rickshaw Count",
+          "importance": 0.00884,
+          "share_pct": 2.35,
+          "by_horizon": [
+            0.01093,
+            0.00648,
+            0.00912
+          ]
+        },
+        {
+          "feature": "total_flow",
+          "label": "Total Vehicle Flow",
+          "importance": 0.007,
+          "share_pct": 1.86,
+          "by_horizon": [
+            0.00827,
+            0.00657,
+            0.00615
+          ]
+        },
+        {
+          "feature": "queue_proxy",
+          "label": "Queue-Length Proxy",
+          "importance": 0.00685,
+          "share_pct": 1.82,
+          "by_horizon": [
+            0.0076,
+            0.00561,
+            0.00734
+          ]
+        },
+        {
+          "feature": "bus_minibus_count",
+          "label": "Bus / Minibus Count",
+          "importance": 0.00129,
+          "share_pct": 0.34,
+          "by_horizon": [
+            0.00135,
+            0.00123,
+            0.0013
+          ]
+        },
+        {
+          "feature": "truck_count",
+          "label": "Truck Count",
+          "importance": 0.0002,
+          "share_pct": 0.05,
+          "by_horizon": [
+            0.00053,
+            0.0,
+            0.00015
+          ]
+        },
+        {
+          "feature": "rain_intensity",
+          "label": "Rainfall Intensity",
+          "importance": 0.0,
+          "share_pct": 0.0,
+          "by_horizon": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "feature": "incident_flag",
+          "label": "Documented Incident",
+          "importance": 0.0,
+          "share_pct": 0.0,
+          "by_horizon": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "faithfulness": {
+      "k_removed": [
+        0,
+        1,
+        2,
+        4,
+        6,
+        8,
+        10
+      ],
+      "top_k_mae_norm": [
+        0.21974,
+        0.24102,
+        0.27656,
+        0.49917,
+        0.55825,
+        0.61712,
+        0.65758
+      ],
+      "random_k_mae_norm": [
+        0.21974,
+        0.2302,
+        0.22952,
+        0.27474,
+        0.27931,
+        0.34767,
+        0.36864
+      ]
+    },
+    "sample_local": {
+      "camera_id": "CAM-04",
+      "camera_name": "NIPA Chowrangi",
+      "horizon_minutes": 10,
+      "predicted_flow": 195.2,
+      "predicted_class": 2,
+      "predicted_label": "Severe",
+      "probabilities": [
+        0.0,
+        0.0051,
+        0.9948
+      ],
+      "attributions": [
+        {
+          "feature": "pcu_flow",
+          "label": "PCU-Weighted Flow",
+          "contribution_vpm5": 19.01,
+          "abs_contribution": 19.01
+        },
+        {
+          "feature": "car_count",
+          "label": "Car Count",
+          "contribution_vpm5": 18.29,
+          "abs_contribution": 18.29
+        },
+        {
+          "feature": "motorcycle_count",
+          "label": "Motorcycle Count",
+          "contribution_vpm5": 16.81,
+          "abs_contribution": 16.81
+        },
+        {
+          "feature": "occupancy",
+          "label": "Road Occupancy",
+          "contribution_vpm5": 11.48,
+          "abs_contribution": 11.48
+        },
+        {
+          "feature": "is_weekend",
+          "label": "Weekend Indicator",
+          "contribution_vpm5": 8.57,
+          "abs_contribution": 8.57
+        },
+        {
+          "feature": "queue_proxy",
+          "label": "Queue-Length Proxy",
+          "contribution_vpm5": -7.97,
+          "abs_contribution": 7.97
+        },
+        {
+          "feature": "total_flow",
+          "label": "Total Vehicle Flow",
+          "contribution_vpm5": 7.22,
+          "abs_contribution": 7.22
+        },
+        {
+          "feature": "rickshaw_count",
+          "label": "Rickshaw Count",
+          "contribution_vpm5": 5.9,
+          "abs_contribution": 5.9
+        }
+      ],
+      "spatial_influences": [
+        {
+          "camera_id": "CAM-03",
+          "name": "Bait-ul-Mukarram",
+          "physical_weight": 0.302,
+          "adaptive_weight": 0.167,
+          "combined": 0.234
+        },
+        {
+          "camera_id": "CAM-05",
+          "name": "Safari Park",
+          "physical_weight": 0.193,
+          "adaptive_weight": 0.167,
+          "combined": 0.18
+        },
+        {
+          "camera_id": "CAM-01",
+          "name": "Jail Chowrangi",
+          "physical_weight": 0.0,
+          "adaptive_weight": 0.167,
+          "combined": 0.083
+        },
+        {
+          "camera_id": "CAM-02",
+          "name": "Hassan Square",
+          "physical_weight": 0.0,
+          "adaptive_weight": 0.167,
+          "combined": 0.083
+        }
+      ],
+      "summary": "Predicted Severe traffic at NIPA Chowrangi in +10 min (195 veh/5 min, confidence 99%). Primary positive drivers: PCU-Weighted Flow (+19.0 veh), Car Count (+18.3 veh); partially offset by Queue-Length Proxy (-8.0 veh). Strongest spatial influence from Bait-ul-Mukarram (phys=0.30, adaptive=0.17)."
+    }
+  }
+}

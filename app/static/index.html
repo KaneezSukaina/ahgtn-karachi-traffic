@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AHGTN — Karachi Traffic Flow & Congestion Portal</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-dot"></div>
+      <div>
+        <h1>AHGTN Traffic Intelligence</h1>
+        <p class="subtitle">University Road Pilot Corridor · Karachi, Pakistan · FAST-NUCES Fall 2026</p>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="badge badge-privacy">Privacy-by-Design · No ANPR / Face ID</span>
+      <span class="badge badge-data">Synthetic Pilot Benchmark</span>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="live">Live Corridor Forecast</button>
+    <button class="tab" data-tab="timeline">24h Replay Timeline</button>
+    <button class="tab" data-tab="benchmarks">Benchmarks & Ablation</button>
+    <button class="tab" data-tab="xai">Explainability & Graphs</button>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: LIVE CORRIDOR -->
+    <section id="tab-live" class="tab-panel active">
+      <div class="grid-live">
+        <div class="card corridor-card">
+          <div class="card-head">
+            <div>
+              <h2>University Road Spatial Graph</h2>
+              <p class="muted">Click any camera node to inspect multi-horizon forecasts & explanations.</p>
+            </div>
+            <div class="inline-controls">
+              <div class="segmented" id="horizon-switch">
+                <button data-hz="0">+5 min</button>
+                <button data-hz="1" class="active">+10 min</button>
+                <button data-hz="2">+15 min</button>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" id="toggle-adaptive" checked />
+                <span>Adaptive Edges</span>
+              </label>
+            </div>
+          </div>
+
+          <svg id="corridor-svg" viewBox="0 0 940 315" class="corridor-svg"></svg>
+
+          <div class="legend-row">
+            <span><i class="dot free"></i> Free Flow</span>
+            <span><i class="dot mod"></i> Moderate</span>
+            <span><i class="dot sev"></i> Severe</span>
+            <span class="sep">|</span>
+            <span><i class="line-phys"></i> Physical Road Link</span>
+            <span><i class="line-adp"></i> Learned Adaptive Link</span>
+          </div>
+        </div>
+
+        <div class="card control-card">
+          <h2>Scenario Simulator</h2>
+          <p class="muted">Runs live inference on the trained AHGTN checkpoint.</p>
+
+          <div class="preset-grid">
+            <button class="preset" data-preset="peak">Evening Peak</button>
+            <button class="preset" data-preset="incident">NIPA Incident</button>
+            <button class="preset" data-preset="rain">Monsoon Rain</button>
+            <button class="preset" data-preset="morning">KU Morning</button>
+            <button class="preset" data-preset="night">Night Free Flow</button>
+          </div>
+
+          <div class="slider-group">
+            <label>Hour of Day <span id="val-hour">18:00</span></label>
+            <input type="range" id="ctrl-hour" min="0" max="23.5" step="0.5" value="18" />
+          </div>
+          <div class="slider-group">
+            <label>Traffic Demand Multiplier <span id="val-demand">1.15×</span></label>
+            <input type="range" id="ctrl-demand" min="0.3" max="1.6" step="0.05" value="1.15" />
+          </div>
+          <div class="slider-group">
+            <label>Rainfall Intensity <span id="val-rain">0.00</span></label>
+            <input type="range" id="ctrl-rain" min="0" max="1" step="0.05" value="0" />
+          </div>
+          <div class="slider-group">
+            <label>Incident Severity <span id="val-inc">0.00</span></label>
+            <input type="range" id="ctrl-inc" min="0" max="1" step="0.05" value="0" />
+          </div>
+          <div class="slider-group">
+            <label>Incident Camera</label>
+            <select id="ctrl-inc-node">
+              <option value="0">CAM-01 · Jail Chowrangi</option>
+              <option value="1">CAM-02 · Hassan Square</option>
+              <option value="2">CAM-03 · Bait-ul-Mukarram</option>
+              <option value="3" selected>CAM-04 · NIPA Chowrangi</option>
+              <option value="4">CAM-05 · Safari Park</option>
+              <option value="5">CAM-06 · NED / KU Gate</option>
+            </select>
+          </div>
+          <div class="slider-group">
+            <label>Motorcycle Share <span id="val-moto">40%</span></label>
+            <input type="range" id="ctrl-moto" min="0.15" max="0.65" step="0.01" value="0.40" />
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-bottom">
+        <div class="card">
+          <div class="card-head">
+            <h2 id="focus-title">CAM-04 · NIPA Chowrangi</h2>
+            <span id="focus-pill" class="status-pill">Moderate</span>
+          </div>
+          <div class="kpi-row" id="focus-kpis"></div>
+          <h3 class="sub-h">Heterogeneous Vehicle Mix (veh / 5 min)</h3>
+          <div id="class-mix-bars" class="bar-list"></div>
+        </div>
+
+        <div class="card">
+          <h2>AI Explanation & Attribution (Occlusion SHAP)</h2>
+          <p id="xai-summary" class="summary-box">Loading live explanation…</p>
+          <div id="xai-local-bars" class="bar-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: REPLAY TIMELINE -->
+    <section id="tab-timeline" class="tab-panel">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>24-Hour Held-Out Test Replay — <span id="tl-cam-name">NIPA Chowrangi</span></h2>
+            <p class="muted">Observed traffic flow vs. AHGTN (+5m / +15m) vs. Historical Average baseline.</p>
+          </div>
+          <div class="legend-row">
+            <span><i class="swatch s-true"></i> Observed</span>
+            <span><i class="swatch s-ah5"></i> AHGTN +5m</span>
+            <span><i class="swatch s-ah15"></i> AHGTN +15m</span>
+            <span><i class="swatch s-ha"></i> Hist. Avg</span>
+            <span><i class="swatch s-inc"></i> Incident Window</span>
+          </div>
+        </div>
+        <canvas id="timeline-canvas" width="1180" height="360" class="chart-canvas"></canvas>
+      </div>
+    </section>
+
+    <!-- TAB 3: BENCHMARKS & ABLATION -->
+    <section id="tab-benchmarks" class="tab-panel">
+      <div class="grid-two">
+        <div class="card">
+          <h2>Model Comparison (Test Split · Overall 5/10/15m)</h2>
+          <p class="muted">Evaluated on leak-free chronological splits with identical normalization.</p>
+          <table class="data-table" id="models-table">
+            <thead>
+              <tr>
+                <th>Model</th><th>MAE</th><th>RMSE</th><th>WAPE%</th><th>R²</th><th>Acc</th><th>Macro-F1</th><th>Latency</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h2>Controlled Ablation Study</h2>
+          <p class="muted">Removing one AHGTN component at a time confirms each module's contribution.</p>
+          <table class="data-table" id="ablation-table">
+            <thead>
+              <tr>
+                <th>Variant</th><th>MAE</th><th>RMSE</th><th>R²</th><th>Macro-F1</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h2>Camera-Held-Out Spatial Generalization (<span id="ho-cam">CAM-04</span>)</h2>
+        <p class="muted">Target camera traffic counts masked at test time — AHGTN must infer flow from neighboring road nodes and context.</p>
+        <div id="ho-cards" class="kpi-row"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: XAI & GRAPHS -->
+    <section id="tab-xai" class="tab-panel">
+      <div class="grid-two">
+        <div class="card">
+          <h2>Global Permutation Feature Importance</h2>
+          <p class="muted">Mean increase in normalized MAE when each feature is shuffled across test windows.</p>
+          <div id="global-xai-bars" class="bar-list"></div>
+        </div>
+
+        <div class="card">
+          <h2>Faithfulness Perturbation Curve</h2>
+          <p class="muted">Masking top-ranked features degrades accuracy sharply faster than random masking.</p>
+          <canvas id="faith-canvas" width="540" height="290" class="chart-canvas"></canvas>
+        </div>
+      </div>
+
+      <div class="grid-two" style="margin-top:16px">
+        <div class="card">
+          <h2>Physical vs. Learned Adaptive Adjacency</h2>
+          <p class="muted">Row-normalized node-to-node weights learned from University Road dynamics.</p>
+          <div id="matrix-grid" class="matrix-grid"></div>
+        </div>
+
+        <div class="card">
+          <h2>Ethical Governance & Scope Safeguards</h2>
+          <ul class="ethics-list">
+            <li><strong>Authorization Gate:</strong> Real Karachi CCTV use requires written agency permission & institutional approval.</li>
+            <li><strong>Zero Identification:</strong> No facial recognition, no ANPR/license-plate extraction, and automated blur hooks built into <code>src/vision/detector_tracker.py</code>.</li>
+            <li><strong>Honest Speed Policy:</strong> Monocular speed estimation is intentionally omitted unless homography calibration exists.</li>
+            <li><strong>Decision Support Only:</strong> Prototype does not control traffic signals or issue enforcement actions.</li>
+            <li><strong>Team:</strong> Kaneez Sukaina · Sayera Liaquat · Ayla Imran (FAST-NUCES Karachi).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

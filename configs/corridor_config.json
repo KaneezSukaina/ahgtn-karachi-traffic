@@ -1,0 +1,113 @@
+{
+  "project_name": "AHGTN — Karachi Heterogeneous Traffic Flow & Congestion Prediction",
+  "corridor": "University Road Pilot Corridor, Karachi, Sindh, Pakistan",
+  "seed": 42,
+  "time_bin_minutes": 5,
+  "window_steps": 12,
+  "horizons_steps": [1, 2, 3],
+  "horizons_minutes": [5, 10, 15],
+  "num_days": 21,
+  "vehicle_classes": ["motorcycle", "car", "bus_minibus", "truck", "rickshaw"],
+  "congestion_thresholds": {
+    "free_flow_max": 0.26,
+    "moderate_max": 0.42,
+    "labels": ["Free Flow", "Moderate", "Severe"]
+  },
+  "cameras": [
+    {
+      "id": "CAM-01",
+      "name": "Jail Chowrangi",
+      "lat": 24.8825,
+      "lon": 67.0672,
+      "x": 90,
+      "y": 245,
+      "lanes": 4,
+      "capacity_vpm": 52,
+      "signal_cycle_sec": 110,
+      "description": "Western gateway interchange connecting Shahrah-e-Quaideen and University Road."
+    },
+    {
+      "id": "CAM-02",
+      "name": "Hassan Square",
+      "lat": 24.8992,
+      "lon": 67.0778,
+      "x": 235,
+      "y": 195,
+      "lanes": 4,
+      "capacity_vpm": 50,
+      "signal_cycle_sec": 120,
+      "description": "Major arterial flyover approach with heavy bus and rickshaw merging."
+    },
+    {
+      "id": "CAM-03",
+      "name": "Bait-ul-Mukarram",
+      "lat": 24.9094,
+      "lon": 67.0865,
+      "x": 385,
+      "y": 165,
+      "lanes": 4,
+      "capacity_vpm": 48,
+      "signal_cycle_sec": 100,
+      "description": "Commercial and transit bottleneck near Gulshan-e-Iqbal pedestrian crossings."
+    },
+    {
+      "id": "CAM-04",
+      "name": "NIPA Chowrangi",
+      "lat": 24.9181,
+      "lon": 67.0975,
+      "x": 540,
+      "y": 145,
+      "lanes": 4,
+      "capacity_vpm": 46,
+      "signal_cycle_sec": 130,
+      "description": "High-friction four-way roundabout/junction prone to upstream spillback."
+    },
+    {
+      "id": "CAM-05",
+      "name": "Safari Park",
+      "lat": 24.9255,
+      "lon": 67.1101,
+      "x": 695,
+      "y": 180,
+      "lanes": 3,
+      "capacity_vpm": 42,
+      "signal_cycle_sec": 95,
+      "description": "Recreational frontage with intermittent roadside parking and U-turn weaving."
+    },
+    {
+      "id": "CAM-06",
+      "name": "NED / KU Gate",
+      "lat": 24.9334,
+      "lon": 67.1208,
+      "x": 845,
+      "y": 230,
+      "lanes": 3,
+      "capacity_vpm": 44,
+      "signal_cycle_sec": 105,
+      "description": "University corridor terminal node with sharp morning/afternoon academic surges."
+    }
+  ],
+  "splits": {
+    "train_ratio": 0.70,
+    "val_ratio": 0.15,
+    "test_ratio": 0.15,
+    "held_out_camera_idx": 3
+  },
+  "training": {
+    "hidden_dim": 16,
+    "tcn_channels": 16,
+    "adaptive_embed_dim": 6,
+    "epochs": 16,
+    "batch_size": 64,
+    "learning_rate": 0.012,
+    "weight_decay": 0.0005,
+    "class_weights": [1.0, 1.15, 1.65]
+  },
+  "privacy": {
+    "face_blur_enabled": true,
+    "plate_blur_enabled": true,
+    "anpr_enabled": false,
+    "raw_video_retained": false,
+    "speed_requires_calibration": true
+  }
+}
