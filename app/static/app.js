@@ -182,11 +182,38 @@ function renderBenchmarks(res) {
       <td>${rg.rmse.toFixed(2)}</td>
       <td>${rg.wape_pct.toFixed(2)}</td>
       <td>${rg.r2.toFixed(4)}</td>
-      <td>${(cl.accuracy * 100).toFixed(1)}%</td>
+      <td>${(cl.macro_pr_auc ?? 0).toFixed(3)}</td>
       <td>${cl.macro_f1.toFixed(3)}</td>
       <td>${m.latency_ms_64win.toFixed(1)} ms</td>
     </tr>`;
   }).join("");
+
+  if (res.multi_seed) {
+    const ms = res.multi_seed;
+    document.getElementById("multiseed-banner").innerHTML =
+      `<strong>3-Seed AHGTN Stability (seeds 42, 101, 202):</strong> ` +
+      `MAE ${ms.mae_mean.toFixed(2)} ± ${ms.mae_std.toFixed(2)} · ` +
+      `R² ${ms.r2_mean.toFixed(4)} ± ${ms.r2_std.toFixed(4)} · ` +
+      `Macro-F1 ${ms.f1_mean.toFixed(3)} ± ${ms.f1_std.toFixed(3)} · ` +
+      `PR-AUC ${ms.pr_auc_mean.toFixed(3)} ± ${ms.pr_auc_std.toFixed(3)}`;
+  }
+
+  if (res.rare_case_stress_test && res.rare_case_stress_test.models) {
+    const rc = res.rare_case_stress_test;
+    document.getElementById("rare-pct").textContent = `${rc.pct_of_test.toFixed(1)}% · ${rc.num_disrupted_points} points`;
+    document.querySelector("#rare-table tbody").innerHTML = Object.entries(rc.models).map(([nm, obj]) => `
+      <tr class="${nm.includes("AHGTN") ? "highlight" : ""}">
+        <td>${nm}</td>
+        <td>${obj.regression.mae.toFixed(2)}</td>
+        <td>${obj.regression.rmse.toFixed(2)}</td>
+        <td>${obj.regression.r2.toFixed(4)}</td>
+        <td>${obj.classification.macro_f1.toFixed(3)}</td>
+      </tr>`).join("");
+  }
+
+  if (res.dropout_robustness) {
+    renderDropoutChart(res.dropout_robustness);
+  }
 
   const aBody = document.querySelector("#ablation-table tbody");
   const full = res.models["AHGTN (Proposed)"].overall;
@@ -214,6 +241,45 @@ function renderBenchmarks(res) {
       <div class="k-val" style="color:${col}">MAE ${ov.regression.mae.toFixed(1)}</div>
       <div class="k-sub">R² ${ov.regression.r2.toFixed(3)} · Macro-F1 ${ov.classification.macro_f1.toFixed(3)}</div>
     </div>`).join("");
+}
+
+function renderDropoutChart(dr) {
+  const canvas = document.getElementById("dropout-canvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height;
+  const pad = { l: 44, r: 16, t: 18, b: 30 };
+  ctx.clearRect(0, 0, W, H);
+  const allVals = Object.values(dr.models).flat();
+  const minY = Math.min(...allVals) * 0.92;
+  const maxY = Math.max(...allVals) * 1.08;
+  const xPos = (i) => pad.l + (i / (dr.rates_pct.length - 1)) * (W - pad.l - pad.r);
+  const yPos = (v) => H - pad.b - ((v - minY) / Math.max(0.1, maxY - minY)) * (H - pad.t - pad.b);
+
+  ctx.strokeStyle = "#1e293b"; ctx.fillStyle = "#94a3b8"; ctx.font = "11px sans-serif";
+  for (let g = 0; g <= 4; g++) {
+    const v = minY + ((maxY - minY) * g) / 4;
+    ctx.beginPath(); ctx.moveTo(pad.l, yPos(v)); ctx.lineTo(W - pad.r, yPos(v)); ctx.stroke();
+    ctx.fillText(v.toFixed(1), 6, yPos(v) + 4);
+  }
+  dr.rates_pct.forEach((r, i) => ctx.fillText(`${r}%`, xPos(i) - 8, H - 10));
+
+  const styles = [
+    ["Ridge ML", "#94a3b8"],
+    ["TCN-GRU", "#38bdf8"],
+    ["Fixed-Graph GNN", "#a78bfa"],
+    ["AHGTN", "#14b8a6"],
+  ];
+  styles.forEach(([nm, col], idx) => {
+    const arr = dr.models[nm];
+    if (!arr) return;
+    ctx.strokeStyle = col; ctx.lineWidth = nm === "AHGTN" ? 2.6 : 1.7;
+    ctx.beginPath();
+    arr.forEach((v, i) => (i === 0 ? ctx.moveTo(xPos(i), yPos(v)) : ctx.lineTo(xPos(i), yPos(v))));
+    ctx.stroke();
+    ctx.fillStyle = col;
+    ctx.fillText(nm, pad.l + 8 + idx * 112, 13);
+  });
 }
 
 function renderTimeline(tl) {

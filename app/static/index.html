@@ -157,11 +157,12 @@
           <table class="data-table" id="models-table">
             <thead>
               <tr>
-                <th>Model</th><th>MAE</th><th>RMSE</th><th>WAPE%</th><th>R²</th><th>Acc</th><th>Macro-F1</th><th>Latency</th>
+                <th>Model</th><th>MAE</th><th>RMSE</th><th>WAPE%</th><th>R²</th><th>PR-AUC</th><th>Macro-F1</th><th>Latency</th>
               </tr>
             </thead>
             <tbody></tbody>
           </table>
+          <div id="multiseed-banner" class="summary-box" style="margin-top:12px"></div>
         </div>
 
         <div class="card">
@@ -175,6 +176,27 @@
             </thead>
             <tbody></tbody>
           </table>
+        </div>
+      </div>
+
+      <div class="grid-two" style="margin-top:16px">
+        <div class="card">
+          <h2>Rare-Case Disruptive Regime (Incidents / Rain)</h2>
+          <p class="muted">Performance isolated to rare disrupted windows (<span id="rare-pct"></span> of test split).</p>
+          <table class="data-table" id="rare-table">
+            <thead>
+              <tr>
+                <th>Model</th><th>MAE</th><th>RMSE</th><th>R²</th><th>Macro-F1</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h2>Missing CCTV Frame Dropout Robustness</h2>
+          <p class="muted">Flow MAE under 0%, 10%, 20%, and 30% randomly dropped camera bins at inference.</p>
+          <canvas id="dropout-canvas" width="540" height="220" class="chart-canvas"></canvas>
         </div>
       </div>
 

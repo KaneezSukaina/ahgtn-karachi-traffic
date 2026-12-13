@@ -223,6 +223,51 @@ def fig_xai(res: dict, out_path: Path) -> None:
     plt.close(fig)
 
 
+def fig_robustness_and_cm(res: dict, out_path: Path) -> None:
+    dr = res["dropout_robustness"]
+    rates = dr["rates_pct"]
+    cm = np.array(res["models"]["AHGTN (Proposed)"]["overall"]["classification"]["confusion_matrix"], dtype=np.float64)
+    cm_norm = cm / np.maximum(cm.sum(axis=1, keepdims=True), 1.0)
+    cls_lbls = ["Free Flow", "Moderate", "Severe"]
+
+    fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.55))
+
+    styles = [
+        ("Ridge ML", "#64748b", "^--"),
+        ("TCN-GRU", CYAN, "s:"),
+        ("Fixed-Graph GNN", PURPLE, "d-."),
+        ("AHGTN", TEAL, "o-"),
+    ]
+    for name, col, fmt in styles:
+        axes[0].plot(rates, dr["models"][name], fmt, color=col, lw=1.8, markersize=4.5, label=name)
+    axes[0].set_xticks(rates)
+    axes[0].set_xticklabels([f"{r}%" for r in rates])
+    axes[0].set_xlabel("Dropped / Missing CCTV Feature Rate")
+    axes[0].set_ylabel("Flow MAE (veh / 5 min)")
+    axes[0].set_title("(a) Missing-Frame Dropout Robustness")
+    axes[0].grid(True, linestyle=":", alpha=0.5)
+    axes[0].legend(frameon=False, fontsize=7.0)
+
+    im = axes[1].imshow(cm_norm, cmap="YlGnBu", vmin=0.0, vmax=1.0)
+    axes[1].set_xticks(range(3)); axes[1].set_xticklabels(cls_lbls)
+    axes[1].set_yticks(range(3)); axes[1].set_yticklabels(cls_lbls)
+    axes[1].set_xlabel("Predicted State")
+    axes[1].set_ylabel("True State")
+    axes[1].set_title("(b) AHGTN Normalized Confusion Matrix")
+    for i in range(3):
+        for j in range(3):
+            axes[1].text(
+                j, i, f"{cm_norm[i, j]*100:.1f}%\n({int(cm[i, j])})",
+                ha="center", va="center", fontsize=6.7,
+                color="white" if cm_norm[i, j] > 0.55 else "#0f172a",
+            )
+    fig.colorbar(im, ax=axes[1], fraction=0.046, pad=0.04)
+
+    fig.tight_layout(pad=0.9)
+    fig.savefig(out_path, bbox_inches="tight")
+    plt.close(fig)
+
+
 def main() -> None:
     root = Path(__file__).resolve().parent.parent.parent
     res = json.loads((root / "outputs" / "results.json").read_text(encoding="utf-8"))
@@ -236,6 +281,8 @@ def main() -> None:
         fig_ablation(res, target_dir / "fig4_ablation.pdf")
         fig_timeline(tl, target_dir / "fig5_timeline.pdf")
         fig_xai(res, target_dir / "fig6_xai.pdf")
+        if "dropout_robustness" in res:
+            fig_robustness_and_cm(res, target_dir / "fig7_robustness_cm.pdf")
 
     # Also save PNG preview copies in outputs/figures
     out_png = root / "outputs" / "figures"
@@ -244,7 +291,9 @@ def main() -> None:
     fig_ablation(res, out_png / "fig4_ablation.png")
     fig_timeline(tl, out_png / "fig5_timeline.png")
     fig_xai(res, out_png / "fig6_xai.png")
-    print("Generated all 6 publication figures in paper/figures/ and outputs/figures/.")
+    if "dropout_robustness" in res:
+        fig_robustness_and_cm(res, out_png / "fig7_robustness_cm.png")
+    print("Generated all 7 publication figures in paper/figures/ and outputs/figures/.")
 
 
 if __name__ == "__main__":
