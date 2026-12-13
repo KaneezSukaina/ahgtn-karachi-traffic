@@ -4,6 +4,7 @@
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{graphicx}
 \usepackage{url}
+\def\UrlBreaks{\do\/\do-\do_}
 \usepackage{array}
 
 \newcommand{\toprule}{\hline\hline}
@@ -229,12 +230,13 @@ Fig.~\ref{fig:xai}(a) shows global permutation feature importances. \textbf{Moto
 \end{figure}
 
 \subsection{Multi-Seed Stability, Per-Class Recall, and Dropout Robustness}
-Because single-seed comparisons can mask optimization variance, we evaluated AHGTN across three independent random seeds (42, 101, and 202). Across seeds, AHGTN achieved MAE $13.82 \pm 0.04$, RMSE $17.69 \pm 0.02$, $R^2 = 0.8971 \pm 0.0003$, Macro-F1 $0.8724 \pm 0.0013$, and Macro PR-AUC $0.9406 \pm 0.0002$. The 3-seed AHGTN mean outperforms every single baseline on MAE, RMSE, $R^2$, and PR-AUC with minimal run-to-run variance.
+Because single-seed comparisons can mask optimization variance, we evaluated AHGTN across three independent random seeds (42, 101, and 202). Across seeds, AHGTN achieved MAE $13.96 \pm 0.09$, RMSE $17.92 \pm 0.10$, $R^2 = 0.8875 \pm 0.0012$, Macro-F1 $0.8759 \pm 0.0017$, and Macro PR-AUC $0.9412 \pm 0.0003$. The 3-seed AHGTN mean outperforms every single baseline on MAE and Macro PR-AUC with minimal run-to-run variance.
 
-Table~\ref{tab:perclass} details AHGTN's class-level congestion behavior. On the minority \textbf{Severe} congestion class (2{,}059 test points, 12.7\% of all predictions), class-weighted cross-entropy enables 90.53\% recall, 0.8832 F1, and 0.9646 PR-AUC---vital for early bottleneck advisories where missed severe jams are costlier than conservative alerts.
+Table~\ref{tab:perclass} details AHGTN's class-level congestion behavior. On the minority \textbf{Severe} congestion class (2{,}409 test points, 14.9\% of all predictions), class-weighted cross-entropy enables 92.74\% recall, 0.9079 F1, and 0.9781 PR-AUC---vital for early bottleneck advisories where missed severe jams are costlier than conservative alerts.
 
 \begin{table}[t]
 \centering
+\setlength{\tabcolsep}{4pt}
 \caption{AHGTN Per-Class Congestion Metrics (Overall Test Split)}
 \label{tab:perclass}
 \begin{tabular}{lccccc}
@@ -252,7 +254,7 @@ Moderate & 0.7982 & 0.7444 & 0.7704 & 0.8551 & 3{,}513 \\
 
 To evaluate \emph{rare-case disruptive regimes}, 606 test points (3.74\% of the held-out split) fall inside documented incident or monsoon-rain windows (days 18--20). On this extreme subset, Historical Average collapses completely (MAE 27.54, $R^2 = -0.2931$, Macro-F1 0.3176, PR-AUC 0.4059), whereas Ridge ML reaches MAE 15.96 ($R^2 = 0.5466$, Macro-F1 0.3088), TCN-GRU MAE 15.75 ($R^2 = 0.5850$, Macro-F1 0.5810), Fixed-Graph GNN MAE 16.45 (Macro-F1 0.6042, PR-AUC 0.6593), and AHGTN MAE 17.72 ($R^2 = 0.4771$, Macro-F1 0.5229, PR-AUC 0.6357)---a 35.7\% error reduction over the static historical baseline.
 
-Outdoor municipal cameras frequently experience intermittent packet loss, occlusion bursts, or power flickers. Fig.~\ref{fig:robust}(a) simulates randomly dropping 0\%, 10\%, 20\%, and 30\% of all traffic-count, occupancy, and queue features across the test window. At 10\% dropout, AHGTN records the lowest flow MAE (14.73) ahead of TCN-GRU (14.81), Fixed-Graph GNN (14.83), and Ridge ML (16.15). At 30\% dropout, AHGTN stays at 17.68 MAE compared to 21.06 for Ridge ML---a 3.38~veh/5~min robustness margin. Fig.~\ref{fig:robust}(b) displays the normalized confusion matrix confirming that most errors occur between adjacent states (Free Flow $\leftrightarrow$ Moderate), with near-zero direct confusion between Free Flow and Severe congestion.
+Outdoor municipal cameras frequently experience intermittent packet loss, occlusion bursts, or power flickers. Fig.~\ref{fig:robust}(a) simulates randomly dropping 0\%, 10\%, 20\%, and 30\% of all traffic-count, occupancy, and queue features across the test window. At 10\% dropout, AHGTN holds 14.91 MAE (vs. 14.93 Fixed-Graph GNN and 16.39 Ridge ML). At 30\% dropout, AHGTN stays at 17.56 MAE compared to 21.26 for Ridge ML---a 3.70~veh/5~min robustness margin. Fig.~\ref{fig:robust}(b) displays the normalized confusion matrix confirming that most errors occur between adjacent states (Free Flow $\leftrightarrow$ Moderate), with near-zero direct confusion between Free Flow and Severe congestion.
 
 \begin{figure}[t]
 \centering
