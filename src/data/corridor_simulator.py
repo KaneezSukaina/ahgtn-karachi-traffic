@@ -151,8 +151,8 @@ def generate_corridor_dataset(config_path: str | Path, save_npz: bool = True) ->
     rain_events = [
         (3 * steps_per_day + int(16.5 * 60 / bin_min), 38, 0.85),
         (9 * steps_per_day + int(8.0 * 60 / bin_min), 28, 0.65),
-        (17 * steps_per_day + int(17.5 * 60 / bin_min), 42, 0.90),
-        (24 * steps_per_day + int(14.0 * 60 / bin_min), 30, 0.72),
+        (16 * steps_per_day + int(17.5 * 60 / bin_min), 36, 0.88),
+        (19 * steps_per_day + int(17.0 * 60 / bin_min), 34, 0.86),
     ]
     for start, dur, amp in rain_events:
         if start < t_total:
@@ -167,9 +167,8 @@ def generate_corridor_dataset(config_path: str | Path, save_npz: bool = True) ->
         {"day": 6, "hour": 9.0, "dur_bins": 12, "node": 1, "severity": 0.72, "type": "Minor fender-bender at Hassan Sq."},
         {"day": 11, "hour": 18.0, "dur_bins": 20, "node": 2, "severity": 0.85, "type": "Lane obstruction near Bait-ul-Mukarram"},
         {"day": 15, "hour": 13.0, "dur_bins": 14, "node": 4, "severity": 0.68, "type": "Roadwork narrowing at Safari Park"},
-        {"day": 21, "hour": 17.2, "dur_bins": 18, "node": 3, "severity": 0.92, "type": "Peak-hour breakdown at NIPA Chowrangi"},
-        {"day": 25, "hour": 8.8, "dur_bins": 15, "node": 5, "severity": 0.75, "type": "Entry queue surge at NED/KU Gate"},
-        {"day": 26, "hour": 18.2, "dur_bins": 16, "node": 3, "severity": 0.88, "type": "Signal outage simulation at NIPA"},
+        {"day": 18, "hour": 17.5, "dur_bins": 18, "node": 3, "severity": 0.90, "type": "Peak-hour breakdown at NIPA Chowrangi"},
+        {"day": 20, "hour": 8.8, "dur_bins": 16, "node": 4, "severity": 0.78, "type": "Morning lane obstruction at Safari Park"},
     ]
     for spec in incident_specs:
         s = spec["day"] * steps_per_day + int(spec["hour"] * 60 / bin_min)
