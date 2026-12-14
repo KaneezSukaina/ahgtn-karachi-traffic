@@ -3,11 +3,13 @@
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-0f766e.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Format: IEEE](https://img.shields.io/badge/Report-IEEE%206--Page%20Conference-6d28d9.svg)](paper/ahgtn_ieee_report.pdf)
+[![Demo Video](https://img.shields.io/badge/Demo-Watch%20Video-dc2626.svg)](https://drive.google.com/file/d/1sH0vKr1E_dfzG9PLEzmuqwYWrLp56Yxu/view?usp=drive_link)
 
 > **Advanced AI Project — Fall 2026**  
 > **Institution:** National University of Computer and Emerging Sciences (FAST-NUCES), Karachi Campus  
-> **Team:** Kaneez Sukaina · Sayera Liaquat · Ayla Imran  
-> **Study Area:** University Road Pilot Corridor (6 junctions: Jail Chowrangi → Hassan Square → Bait-ul-Mukarram → NIPA Chowrangi → Safari Park → NED / KU Gate)
+> **Team:** Kaneez Sukaina (26K-7643) · Sayera Liaquat (26K-7622) · Ayla Imran (26K-7609)  
+> **Study Area:** University Road Pilot Corridor (6 junctions: Jail Chowrangi → Hassan Square → Bait-ul-Mukarram → NIPA Chowrangi → Safari Park → NED / KU Gate)  
+> **Demo Video:** [Watch Portal Walkthrough on Google Drive](https://drive.google.com/file/d/1sH0vKr1E_dfzG9PLEzmuqwYWrLp56Yxu/view?usp=drive_link)
 
 ---
 
