@@ -27,7 +27,7 @@ Karachi, Sindh, Pakistan}
 \maketitle
 
 \begin{abstract}
-Urban arterial traffic in Karachi combines motorcycles, cars, auto-rickshaws, buses, minibuses, and heavy trucks sharing corridors with variable lane discipline, signalized junctions, monsoon rainfall, and unplanned roadside bottlenecks. Existing sensor-driven forecasting models assume homogeneous traffic flows, while standalone camera detectors report only the current scene without estimating how queues will evolve. This paper implements and evaluates the Adaptive Heterogeneous Graph-Temporal Network (AHGTN), a compact, explainable hybrid framework designed for 5-, 10-, and 15-minute traffic-flow regression and congestion-state classification on a six-junction University Road pilot corridor. The pipeline pairs a privacy-preserving YOLOv8 and ByteTrack computer-vision adapter (no facial recognition, no number-plate reading, and calibrated speed omission) with a pure-NumPy AHGTN engine and a companion PyTorch module. AHGTN integrates a directed physical road graph, a factorized adaptive graph, dilated causal temporal convolutions, a gated recurrent encoder, learnable gated fusion, and multi-horizon prediction heads. Evaluated under leak-free chronological splits on a 21-day, 5-minute physics-inspired University Road benchmark (pending formal authorization for live municipal CCTV feeds), AHGTN reduces overall flow MAE from 17.49 to 13.87 veh/5~min (20.7\%) and raises congestion Macro-F1 from 0.7649 to 0.8715 relative to a seasonal historical-average baseline, while requiring only 4{,}840 parameters and 0.105~ms per forecasting window on CPU. Permutation attribution identifies motorcycle count (19.89\%), road occupancy (17.37\%), and PCU-weighted flow (16.50\%) as the dominant predictive drivers, verified through perturbation faithfulness tests. A lightweight interactive web portal exposes live scenario simulation, replay timelines, ablation tables, and natural-language explanations for human decision support.
+Urban arterial traffic in Karachi combines motorcycles, cars, auto-rickshaws, buses, minibuses, and heavy trucks sharing corridors with variable lane discipline, signalized junctions, monsoon rainfall, and unplanned roadside bottlenecks. Existing sensor-driven forecasting models assume homogeneous traffic flows, while standalone camera detectors report only the current scene without estimating how queues will evolve. This paper implements and evaluates the Adaptive Heterogeneous Graph-Temporal Network (AHGTN), a compact, explainable hybrid framework designed for 5-, 10-, and 15-minute traffic-flow regression and congestion-state classification on a six-junction University Road pilot corridor. The pipeline pairs a privacy-preserving YOLOv8 and ByteTrack computer-vision adapter (no facial recognition, no number-plate reading, and calibrated speed omission) with a pure-NumPy AHGTN engine and a companion PyTorch module. AHGTN integrates a directed physical road graph, a factorized adaptive graph, dilated causal temporal convolutions, a gated recurrent encoder, learnable gated fusion, and multi-horizon prediction heads. Evaluated under leak-free chronological splits on a 21-day, 5-minute physics-inspired University Road benchmark (used because formal authorization for live municipal CCTV feeds was not available), AHGTN (3-seed mean) reduces overall flow MAE from 17.91 to 13.96~veh/5~min (22.1\%; Seed~42: 14.09, 21.3\%) and raises congestion Macro-F1 from 0.7470 to 0.8759 (Seed~42: 0.8750) relative to a seasonal historical-average baseline, while requiring only 4{,}840 parameters and 0.129~ms per forecasting window on CPU. Permutation attribution identifies road occupancy (19.48\%), motorcycle count (18.60\%), and PCU-weighted flow (15.48\%) as the dominant predictive drivers, verified through perturbation faithfulness tests. A lightweight interactive web portal exposes live scenario simulation, replay timelines, ablation tables, and natural-language explanations for human decision support.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -75,10 +75,10 @@ Our implemented vision adapter (\texttt{src/vision/detector\_tracker.py}) maps r
 
 For each 5-minute bin and camera node, \texttt{feature\_extractor.py} constructs a 14-D vector $\mathbf{x}_{t,i} \in \mathbb{R}^{14}$ comprising five class counts, total flow, Passenger Car Unit (PCU) weighted flow (weights $0.45, 1.00, 2.50, 3.00, 0.85$ for motorcycle, car, bus/minibus, truck, and rickshaw, respectively), bounding-box occupancy, a lower-ROI queue-length proxy, cyclical time-of-day encodings ($\sin/\cos$), weekend indicator, rainfall intensity, and documented incident severity.
 
-\subsection{University Road Pilot Benchmark}
-To enable rigorous, reproducible experimentation prior to formal CCTV access, we built a deterministic corridor simulator (\texttt{src/data/corridor\_simulator.py}) modeling 21 days at 5-minute resolution ($6{,}048$ total steps) across the six University Road junctions listed in Table~\ref{tab:cameras}. The simulator embeds morning and evening commuter/academic peaks, weekend demand shifts, node-specific vehicle mix priors (37--43\% motorcycles, 16--21\% rickshaws), intermittent monsoon rain bursts, documented lane obstructions/stalled-bus incidents, upstream queue spillback, and non-local corridor coupling between major commuter hubs (\textsc{CAM-01}$\leftrightarrow$\textsc{CAM-04}, \textsc{CAM-02}$\leftrightarrow$\textsc{CAM-06}). Fundamental-diagram throughput drops occur when occupancy exceeds 0.72.
+\subsection{University Road Pilot Benchmark (Data Source)}
+No live Karachi Safe City or private CCTV video was accessible during this project because municipal camera streams require formal written institutional authorization and privacy approval. Rather than claiming unauthorized footage or substituting unrelated Western loop-detector data as Karachi traffic, we constructed a deterministic, physics-inspired corridor simulator (\texttt{src/data/corridor\_simulator.py}) modeling 21 days at 5-minute resolution ($6{,}048$ total steps) across the six University Road junctions listed in Table~\ref{tab:cameras}. Its 14-D output schema matches our CCTV adapter identically so that real annotated footage (or public multi-camera tracking benchmarks such as CityFlow~\cite{tang2019cityflow} for detector pretraining) can be plugged in directly once access is approved. The simulator embeds morning and evening commuter/academic peaks, weekend demand shifts, node-specific vehicle mix priors (37--43\% motorcycles, 16--21\% rickshaws), intermittent monsoon rain bursts, documented lane obstructions/stalled-bus incidents, upstream queue spillback, and non-local corridor coupling between major commuter hubs (\textsc{CAM-01}$\leftrightarrow$\textsc{CAM-04}, \textsc{CAM-02}$\leftrightarrow$\textsc{CAM-06}). Fundamental-diagram throughput drops occur when occupancy exceeds 0.72.
 
-Congestion labels are computed from a documented composite index $c_{t,i} = 0.58\,\text{occ}_{t,i} + 0.42\,\text{queue}_{t,i}$ with thresholds $0.26$ and $0.42$, yielding three balanced states across the full dataset: Free Flow (19{,}522 samples, 53.8\%), Moderate (7{,}783, 21.4\%), and Severe (8{,}983, 24.8\%). On the held-out test split, class counts are $[10{,}335,\, 3{,}806,\, 2{,}059]$.
+Congestion labels are computed from a documented composite index $c_{t,i} = 0.58\,\text{occ}_{t,i} + 0.42\,\text{queue}_{t,i}$ with thresholds $0.26$ and $0.42$, yielding three states across the corridor. On the held-out chronological test split (16{,}200 node-horizon samples), class counts are 10{,}278 Free Flow (63.4\%), 3{,}513 Moderate (21.7\%), and 2{,}409 Severe (14.9\%).
 
 \begin{table}[t]
 \centering
@@ -139,7 +139,7 @@ AHGTN is benchmarked against four reference models: (1) \textbf{Historical Avera
 \section{Results and Discussion}
 
 \subsection{Overall and Multi-Horizon Performance}
-Table~\ref{tab:overall} summarizes overall test performance across all horizons and cameras. AHGTN achieves the lowest overall MAE (13.87~veh/5~min) and WAPE (16.36\%), outperforming Historical Average by 20.7\% in MAE (+0.0605 $R^2$, +0.1066 Macro-F1) and Ridge ML by 3.9\% in MAE (+0.0765 Macro-F1). Compared with TCN-GRU and Fixed-Graph ST-GNN, all three neural architectures achieve closely matched accuracy (~90.2\% congestion accuracy, ~0.872 Macro-F1) with just 4{,}840 trainable parameters and sub-0.11~ms/window CPU inference latency.
+Table~\ref{tab:overall} summarizes overall test performance across all horizons and cameras. AHGTN (3-seed mean) achieves the lowest overall MAE (13.96~veh/5~min), outperforming Historical Average (17.91) by 22.1\% in MAE (+0.0719 $R^2$, +0.1289 Macro-F1) and Ridge ML (14.58) by 4.3\% in MAE (+0.0820 Macro-F1). At Seed~42, AHGTN reaches 14.09 MAE (16.84\% WAPE, 90.38\% accuracy, 0.8750 Macro-F1) and the highest Macro PR-AUC (0.9416), closely matching TCN-GRU and Fixed-Graph ST-GNN with just 4{,}840 trainable parameters and sub-0.13~ms/window CPU inference latency.
 
 \begin{table}[t]
 \centering
@@ -157,10 +157,10 @@ AHGTN (Seed 42) & 14.09 & 18.05 & 16.84 & 0.8858 & \textbf{0.9416} & 0.8750 \\
 \textbf{AHGTN (3-Seed)} & \textbf{13.96} & 17.92 & -- & 0.8875 & \textbf{0.9412} & 0.8759 \\
 \bottomrule
 \end{tabular}
-\begin{flushleft}\footnotesize CPU latency per 64-window batch: Hist.~Avg 0.19~ms, Ridge 0.48~ms, AHGTN 6.73~ms (0.105~ms/win). 3-seed std: MAE $\pm$0.09, RMSE $\pm$0.10, $R^2$ $\pm$0.0012, PR-AUC $\pm$0.0003, Macro-F1 $\pm$0.0017.\end{flushleft}
+\begin{flushleft}\footnotesize CPU latency per 64-window batch: Hist.~Avg 0.16~ms, Ridge 0.47~ms, TCN-GRU 5.79~ms, Fixed-Graph 6.57~ms, AHGTN 8.23~ms (0.129~ms/win). 3-seed std: MAE $\pm$0.09, RMSE $\pm$0.10, $R^2$ $\pm$0.0012, PR-AUC $\pm$0.0003, Macro-F1 $\pm$0.0017.\end{flushleft}
 \end{table}
 
-Fig.~\ref{fig:horizons} breaks down errors across prediction horizons. At +5~minutes, Ridge ML matches neural flow MAE (11.75 vs. 11.76) but lags substantially on congestion Macro-F1 (0.8275 vs. 0.9121). As the horizon extends to +15~minutes, Ridge ML degrades sharply (MAE 16.69, Macro-F1 0.7609), whereas AHGTN retains strong accuracy (MAE 15.63, Macro-F1 0.8336).
+Fig.~\ref{fig:horizons} breaks down errors across prediction horizons. At +5~minutes, Ridge ML achieves slightly lower flow MAE (11.81 vs.\ 11.98) but lags substantially on congestion Macro-F1 (0.8194 vs.\ 0.9135). As the horizon extends to +15~minutes, Ridge ML degrades sharply (MAE 16.97, Macro-F1 0.7673), whereas AHGTN retains strong accuracy (MAE 15.90, Macro-F1 0.8388).
 
 \begin{figure}[t]
 \centering
@@ -180,7 +180,7 @@ Fig.~\ref{fig:adj} compares the row-normalized physical topology $A_{\text{phys}
 \end{figure}
 
 \subsection{Ablation Study and Camera-Held-Out Test}
-Fig.~\ref{fig:ablation} and Table~\ref{tab:ablation} report controlled component removals. Removing context features produces the largest regression drop (MAE +0.185, $R^2$ $-0.0034$, Macro-F1 $-0.0044$), confirming the importance of time-of-day, weather, and incident indicators. Removing gated fusion (+0.127 MAE), physical graph (+0.104 MAE), adaptive graph (+0.100 MAE), or GRU (+0.073 MAE) each degrades flow accuracy, validating their inclusion. Interestingly, removing TCN yields slightly lower MAE (13.78) in this compact 6-node setting, indicating a modest over-parameterization/smoothing trade-off that warrants testing on longer, noisier real CCTV sequences.
+Fig.~\ref{fig:ablation} and Table~\ref{tab:ablation} report controlled component removals relative to the Seed~42 full AHGTN baseline (MAE 14.09, $R^2=0.8858$, Macro-F1 $0.8750$). Removing the physical road graph produces the largest regression drop (MAE +0.52, $R^2$ $-0.0098$), followed by removing gated fusion (MAE +0.33, $R^2$ $-0.0065$) and context features (MAE +0.08, Macro-F1 $-0.0054$), confirming the importance of road topology, adaptive stream gating, and time/weather/incident indicators. Removing GRU (14.01), adaptive graph (14.04), or TCN (13.97) yields slightly lower single-seed MAE in this compact 6-node synthetic setting, indicating a modest over-parameterization/smoothing trade-off that warrants validation on longer, noisier real CCTV sequences.
 
 \begin{table}[t]
 \centering
@@ -190,13 +190,13 @@ Fig.~\ref{fig:ablation} and Table~\ref{tab:ablation} report controlled component
 \toprule
 \textbf{Configuration} & \textbf{MAE} & \textbf{RMSE} & \textbf{$R^2$} & \textbf{Mac-F1} \\
 \midrule
-AHGTN (Full) & 13.87 & 17.72 & 0.8967 & 0.8715 \\
-w/o Adaptive Graph & 13.97 & 17.80 & 0.8958 & 0.8721 \\
-w/o Physical Graph & 13.97 & 17.75 & 0.8963 & 0.8688 \\
-w/o TCN & \textbf{13.78} & \textbf{17.74} & \textbf{0.8965} & \textbf{0.8757} \\
-w/o GRU & 13.94 & 17.91 & 0.8945 & 0.8713 \\
-w/o Context Features & 14.06 & 18.01 & 0.8933 & 0.8671 \\
-w/o Gated Fusion & 14.00 & 17.79 & 0.8958 & 0.8682 \\
+AHGTN (Full, Seed 42) & 14.09 & 18.05 & 0.8858 & 0.8750 \\
+w/o Adaptive Graph & 14.04 & \textbf{17.92} & \textbf{0.8875} & \textbf{0.8789} \\
+w/o Physical Graph & 14.61 & 18.81 & 0.8760 & 0.8751 \\
+w/o TCN & \textbf{13.97} & 18.05 & 0.8858 & 0.8780 \\
+w/o GRU & 14.01 & 18.04 & 0.8860 & 0.8757 \\
+w/o Context Features & 14.17 & 18.18 & 0.8842 & 0.8696 \\
+w/o Gated Fusion & 14.42 & 18.56 & 0.8793 & 0.8737 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -208,7 +208,7 @@ w/o Gated Fusion & 14.00 & 17.79 & 0.8958 & 0.8682 \\
 \label{fig:ablation}
 \end{figure}
 
-In the camera-held-out spatial stress test on \textsc{CAM-04} (NIPA Chowrangi), zeroing all direct vehicle counts, occupancy, and queue features raises AHGTN MAE from 13.99 ($R^2=0.8947$, Macro-F1 $=0.8826$) to 32.44 ($R^2=0.4773$, accuracy $=71.3\%$). Although spatial propagation retains partial predictive signal without local observations, a simple historical-average fallback (MAE 17.80, $R^2=0.8376$) remains safer during prolonged camera outages---a practical deployment insight for real-world traffic monitoring centers.
+In the camera-held-out spatial stress test on \textsc{CAM-04} (NIPA Chowrangi), zeroing all direct vehicle counts, occupancy, and queue features raises AHGTN MAE from 14.18 ($R^2=0.8737$, Macro-F1 $=0.8854$) to 31.27 ($R^2=0.4459$, accuracy $=74.6\%$, Macro-F1 $=0.6446$). Although spatial propagation retains partial predictive signal without local observations, a simple historical-average fallback remains safer during prolonged camera outages---a practical deployment insight for real-world traffic monitoring centers.
 
 \subsection{24-Hour Incident Replay and Explainability}
 Fig.~\ref{fig:timeline} visualizes a 24-hour test replay at \textsc{CAM-04}. AHGTN (+5m and +15m) tracks morning and evening surge peaks and adapts during the shaded incident window far more closely than the static historical-average curve.
@@ -220,7 +220,7 @@ Fig.~\ref{fig:timeline} visualizes a 24-hour test replay at \textsc{CAM-04}. AHG
 \label{fig:timeline}
 \end{figure}
 
-Fig.~\ref{fig:xai}(a) shows global permutation feature importances. \textbf{Motorcycle count} ranks first (19.89\%), followed by \textbf{road occupancy} (17.37\%), \textbf{PCU-weighted flow} (16.50\%), \textbf{car count} (13.96\%), and \textbf{time-of-day encodings} (21.58\% combined). This finding directly validates capturing heterogeneous vehicle composition rather than undifferentiated total counts alone. Fig.~\ref{fig:xai}(b) verifies explanation faithfulness: masking the top-$k=4$ ranked features raises normalized MAE from 0.2197 to 0.4992 (+127\%), compared to only 0.2747 (+25\%) when masking four random features. At $k=10$, top-$k$ masking reaches 0.6576 versus 0.3686 for random masking, confirming that the attribution rankings isolate genuinely influential inputs.
+Fig.~\ref{fig:xai}(a) shows global permutation feature importances. \textbf{Road occupancy} ranks first (19.48\%), followed closely by \textbf{motorcycle count} (18.60\%), \textbf{PCU-weighted flow} (15.48\%), \textbf{car count} (12.74\%), and \textbf{time-of-day encodings} (21.10\% combined: $\sin$ 11.64\%, $\cos$ 9.46\%). This finding directly validates capturing heterogeneous vehicle composition rather than undifferentiated total counts alone. Fig.~\ref{fig:xai}(b) verifies explanation faithfulness: masking the top-$k=4$ ranked features raises normalized MAE from 0.2231 to 0.4819 (+116\%), compared to only 0.2716 (+22\%) when masking four random features. At $k=10$, top-$k$ masking reaches 0.6370 versus 0.3629 for random masking, confirming that the attribution rankings isolate genuinely influential inputs.
 
 \begin{figure}[t]
 \centering
@@ -269,7 +269,7 @@ To translate the research pipeline into an accessible decision-support artifact,
 \textbf{Governance and Limitations:} First, live Karachi Safe City or private CCTV feeds were not accessed; real-world validation remains conditional on written authorization and ethics approval. Second, the prototype enforces privacy by design---no facial recognition, no ANPR, optional frame blurring, and omission of uncalibrated monocular speed. Third, the compact synthetic corridor captures mixed vehicle dynamics cleanly, but real CCTV streams will introduce occlusion noise, detector drift, lighting shifts, and missing frames requiring local annotation and fine-tuning using our provided PyTorch/YOLO pipeline.
 
 \section{Conclusion and Future Work}
-This paper presented AHGTN, an adaptive, explainable, and lightweight hybrid framework for multi-horizon traffic-flow and congestion forecasting tailored to Karachi's heterogeneous urban road conditions. On a leak-free University Road pilot benchmark, AHGTN reduced flow MAE by 20.7\% and improved congestion Macro-F1 by 0.1066 over historical averages while running in 0.105~ms per window on CPU. Permutation attributions highlighted motorcycle density, occupancy, and PCU-weighted flow as dominant predictors, verified via faithfulness perturbation curves. Next steps include securing formal CCTV authorization along University Road, annotating local vehicle classes (including Qingqi and minibuses), fine-tuning YOLOv8+ByteTrack under glare and monsoon conditions, and executing multi-seed GPU ablations with camera-specific calibration.
+This paper presented AHGTN, an adaptive, explainable, and lightweight hybrid framework for multi-horizon traffic-flow and congestion forecasting tailored to Karachi's heterogeneous urban road conditions. Because formal access to live Karachi Safe City or private CCTV feeds was not available, experiments ran on a leak-free, physics-inspired 21-day University Road benchmark whose schema matches our privacy-preserving vision adapter. AHGTN (3-seed mean) reduced flow MAE by 22.1\% (17.91 to 13.96~veh/5~min; Seed~42: 14.09, 21.3\%) and improved congestion Macro-F1 by 0.1289 (0.7470 to 0.8759) over historical averages while running in 0.129~ms per window on CPU. Permutation attributions highlighted road occupancy, motorcycle density, and PCU-weighted flow as dominant predictors, verified via faithfulness perturbation curves. Next steps include securing formal CCTV authorization along University Road, annotating local vehicle classes (including Qingqi and minibuses), fine-tuning YOLOv8+ByteTrack under glare and monsoon conditions, and executing multi-seed GPU ablations with camera-specific calibration.
 
 \begin{thebibliography}{00}
 \bibitem{urc_karachi}

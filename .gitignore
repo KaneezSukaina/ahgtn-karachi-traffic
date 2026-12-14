@@ -9,7 +9,6 @@ venv/
 # Raw CCTV footage & PII (never commit!)
 data/raw_video/
 data/annotated_frames/
-*.mp4
 *.avi
 *.mkv
 *.mov
