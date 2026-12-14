@@ -13,7 +13,8 @@ data/annotated_frames/
 *.mkv
 *.mov
 
-# LaTeX build artifacts
+# LaTeX source & build artifacts
+paper/*.tex
 paper/*.aux
 paper/*.log
 paper/*.out
