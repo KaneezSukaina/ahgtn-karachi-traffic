@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+
+# Raw CCTV footage & PII (never commit!)
+data/raw_video/
+data/annotated_frames/
+*.avi
+*.mkv
+*.mov
+
+# LaTeX source & build artifacts
+paper/*.tex
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+
+# OS
+.DS_Store
+Thumbs.db

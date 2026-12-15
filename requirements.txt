@@ -1,0 +1,12 @@
+# Core runtime (required for AHGTN NumPy engine, evaluation, plots, and MVP portal)
+numpy>=1.26.0
+matplotlib>=3.8.0
+pillow>=10.0.0
+
+# Optional: GPU training on Google Colab / Kaggle
+# torch>=2.2.0
+
+# Optional: Authorized CCTV computer-vision pipeline (YOLOv8 + ByteTrack + OpenCV)
+# ultralytics>=8.2.0
+# opencv-python>=4.9.0
+# supervision>=0.21.0
